@@ -6,7 +6,7 @@ import { canvasRebelFeature } from "./newsroom/updates";
 
 const staticRoutes = [
   "/", "/journeys", "/destinations/tanzania", "/destinations/zanzibar",
-  "/about", "/newsroom", "/newsroom/instagram-account-update", "/newsroom/maryangel-ajuzieogu-canvasrebel-interview", "/the-return", "/passage", "/case-studies",
+  "/about", "/careers", "/newsroom", "/newsroom/instagram-account-update", "/newsroom/maryangel-ajuzieogu-canvasrebel-interview", "/the-return", "/passage", "/case-studies",
   "/private-bespoke", "/gifting", "/sustainability", "/reviews",
   "/request", "/policies", "/terms", "/cancellations",
   "/travel-information", "/privacy", "/cookies", "/travel-styles",

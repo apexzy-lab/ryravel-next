@@ -47,9 +47,9 @@ export default function Page() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
     <header className={styles.hero}><div className={styles.wrap}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Ryravel</Link><span>/</span><Link href="/travel-styles">Travel styles</Link><span>/</span>Corporate retreats</nav>
-      <span className={styles.eyebrow}>Team Restoration</span><h1>Corporate retreats for teams that need more than a change of scenery.</h1>
+      <span className={styles.eyebrow}>Team Restoration</span><span className={styles.brandline}>Travel for what you&apos;re going through.</span><h1>Corporate retreats for teams that need more than a change of scenery.</h1>
       <p>Ryravel designs and manages corporate retreats around what your team has been going through, combining recovery, meaningful connection and focused work with clear commitments for the return.</p>
-      <span className={styles.brandline}>Travel for what you&apos;re going through.</span>
+      <div className={styles.actions}><a className={styles.button} href="#retreat-brief">Send a private retreat brief <span aria-hidden="true">→</span></a><a className={styles.outlineButton} href="tel:+17605140361">Call +1 760 514 0361</a></div>
     </div></header>
 
     <section className={styles.section} aria-labelledby="situations-heading"><div className={styles.wrap}>
@@ -58,7 +58,7 @@ export default function Page() {
     </div></section>
 
     <section className={styles.section} aria-labelledby="difference-heading"><div className={styles.wrap}>
-      <Heading id="difference-heading" eyebrow="What this is not" before="The difference between a Ryravel retreat and everything" emphasis="else." lead="We are not a wellness resort, a retreat marketplace or a burnout cure. We begin with the team's situation, not a destination." />
+      <Heading id="difference-heading" eyebrow="What this is not" before="What a Ryravel retreat" emphasis="does differently." lead="We are not a wellness resort, a retreat marketplace or a burnout cure. We begin with the team's situation, not a destination." />
       <div className={styles.twoGrid}><ListPanel title="What you may have experienced before" items={conventional} /><ListPanel title="How Ryravel approaches it" items={ryravel} /></div>
     </div></section>
 
@@ -80,6 +80,7 @@ export default function Page() {
 
     <section className={styles.section} aria-labelledby="proof-heading"><div className={styles.wrap}>
       <Heading id="proof-heading" eyebrow="A team journey in practice" before="What changed when they finally" emphasis="met." lead={service.proof.title} />
+      <p className={styles.scopeNote}>Real journeys, documented from before the trip to after the return. Some names are changed for privacy. Real names are shared with permission. Outcomes are personal.</p>
       <Link className={styles.textLink} href={service.proof.href}>{service.proof.label} <span aria-hidden="true">↗</span></Link>
     </div></section>
 
@@ -88,10 +89,12 @@ export default function Page() {
       <div className={styles.faq}>{service.faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </div></section>
 
-    <section className={styles.briefSection} aria-labelledby="brief-heading"><div className={styles.wrap}><div className={styles.briefGrid}>
+    <section className={styles.briefSection} id="retreat-brief" aria-labelledby="brief-heading"><div className={styles.wrap}><div className={styles.briefGrid}>
       <div><Heading id="brief-heading" eyebrow="For your leadership team" before="Begin with the" emphasis="Retreat Brief." lead="Share the context, timing and investment range for your team. We will review it and tell you what a considered first proposal would need." /><Link className={styles.button} href={requestHref}>Send a private retreat brief <span aria-hidden="true">↗</span></Link><p className={styles.briefNote}>No document is downloaded or emailed automatically. Your enquiry goes to the Ryravel team for review.</p></div>
       <aside className={styles.preview}><h3>What to include</h3><ul><li>What the team has been through</li><li>What needs to feel different on return</li><li>Group size and possible dates</li><li>Budget range and approval process</li><li>Relevant access, privacy or travel needs</li></ul></aside>
     </div></div></section>
+
+    <section className={`${styles.section} ${styles.founderNote}`}><div className={styles.wrap}><span className={styles.eyebrow}>Founder</span><p>Every retreat is designed directly by Maryangel Ajuzieogu, founder of Ryravel.</p><Link className={styles.textLink} href="/about#curators">Meet the founder →</Link></div></section>
 
     <section className={styles.cta} aria-labelledby="cta-heading"><div className={styles.wrap}><span className={styles.eyebrow}>Begin</span><h2 id="cta-heading">Tell us what your team has been <em>going through.</em></h2><p>A private conversation begins with listening. We will tell you honestly whether a restoration-led retreat fits the situation.</p><div className={styles.actions}><Link className={styles.button} href={requestHref}>Start the conversation <span aria-hidden="true">↗</span></Link><a className={styles.outlineButton} href="tel:+17605140361">Call +1 760 514 0361</a></div></div></section>
   </main>;

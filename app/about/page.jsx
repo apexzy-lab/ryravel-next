@@ -2,127 +2,30 @@ import Link from "next/link";
 import { buildMetadata } from "../seo";
 import styles from "./about.module.css";
 
-export const metadata = buildMetadata({
-  title: "About Ryravel: Our Story and Approach",
-  description: "Why Ryravel begins with a feeling, not a destination. Meet founder Maryangel Ajuzieogu and discover how every journey is designed backwards from The Return.",
-  path: "/about",
-});
+export const metadata = buildMetadata({ title: "Our Approach", description: "Ryravel began with a trip that did not work. How we design private journeys and corporate retreats around what you are going through, and who designs them.", path: "/about" });
 
+const offerings = [
+  ["Private journeys", "For individuals, couples and families. Each journey is designed from how you are now and what you need to return with.", "/journeys", "Explore journeys"],
+  ["Team Restoration", "Corporate retreats for teams coming through intense work, organizational change or disconnection. Recovery, connection and focused work, with clear commitments for the return.", "/luxury-corporate-retreats", "Corporate retreats"],
+  ["The Stillness Collection", "Wilderness journeys built around silence and space. Each one carries its own name, and the name retires when the journey closes.", "/journeys/stillness", "The Stillness Collection"],
+];
 const method = [
-  {
-    number: "01",
-    first: "Begin with a",
-    emphasis: "feeling",
-    description: "Before dates or destinations, we ask what needs to change. Not where you want to go. Who you are right now, and what you need to come back to.",
-  },
-  {
-    number: "02",
-    first: "Design the",
-    emphasis: "emotional arc",
-    description: "Arrival, opening, transformation and return each receive their own pace. The rest on day three is not a gap. It is preparation for what happens on day five.",
-  },
-  {
-    number: "03",
-    first: "Place only",
-    emphasis: "what matters",
-    description: "A meaningful experience earns its place. Empty time is protected. The destination is chosen to serve the feeling, not the other way around.",
-  },
-  {
-    number: "04",
-    first: "Carry it",
-    emphasis: "home",
-    description: "Every journey closes with a deliberate bridge back into ordinary life. The Departure Box. The check-ins. The Silent Documentary. The Return is not the flight home.",
-  },
+  ["Begin with a feeling", "We start with how you are right now and what needs to change. Dates and destinations come after."],
+  ["Design the arc", "Arrival, the middle and the return each get their own pace. Rest is treated as preparation, not filler."],
+  ["Place only what matters", "Every experience has a reason to be there. Empty time is protected. The destination is chosen to serve the feeling."],
+  ["Plan the return", "Each journey closes with a deliberate bridge back to daily life: the Departure Box, check-ins after you land, and the Silent Documentary."],
 ];
 
 export default function AboutPage() {
-  const aboutJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "@id": "https://ryravel.com/about#about-page",
-    url: "https://ryravel.com/about",
-    name: "About Ryravel: Our Story and Approach",
-    isPartOf: { "@id": "https://ryravel.com/#website" },
-    about: { "@id": "https://ryravel.com/#organization" },
-    mentions: { "@type": "Person", "@id": "https://ryravel.com/about#maryangel", name: "Maryangel Ajuzieogu", url: "https://ryravel.com/about#maryangel", image: "https://ryravel.com/people/maryangel-ajuzieogu.webp", worksFor: { "@id": "https://ryravel.com/#organization" } },
-  };
-  return (
-    <main className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
-      <header className={styles.hero}>
-        <span className={styles.eyebrow}>Our approach</span>
-        <h1>Ryravel began<br /><em>with the trip that did not work.</em></h1>
-        <p>A beautiful destination is not enough. Anywhere in the world, a journey has to understand who you are when you leave, and what you need to return to.</p>
-      </header>
-
-      <div className={styles.content}>
-        <section className={styles.mistake} aria-labelledby="about-mistake">
-          <div className={styles.mistakeInner}>
-            <div><span className={styles.label}>The trip that did not work</span><h2 id="about-mistake">I needed to disappear.<br />Not on vacation.<br /><em>Disappear.</em></h2></div>
-            <div className={styles.mistakeBody}>
-              <p>Quiet. Solitude. Whatever was left of myself, I needed to sit with it.</p>
-              <p>So I booked Zanzibar. Seven nights. A resort with a pool and a schedule and a lobby full of people. I picked the destination and let the destination pick everything else.</p>
-              <p>I came home exactly as I left. Not relaxed. Not renewed. Just unchanged, and now also tired from travelling. I remember sitting in my own living room a few days later, trying to figure out what had gone wrong, and realising the trip had never had a chance. I had not planned a journey for what I needed. I had planned the opposite of it, crowds instead of quiet, noise instead of stillness, and called it a getaway because it had a beach.</p>
-              <p className={styles.mistakePull}>That was the beginning of Ryravel. Not the beach. The mistake.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.method} aria-labelledby="about-method">
-          <span className={styles.label}>The Ryravel method</span>
-          <h2 id="about-method">Travel designed backwards<br />from <em>The Return.</em></h2>
-          <div className={styles.methodGrid}>{method.map((item) => (
-            <article className={styles.methodCard} key={item.number}>
-              <span className={styles.methodNumber}>{item.number}</span>
-              <h3>{item.first}<br /><em>{item.emphasis}</em></h3>
-              <p>{item.description}</p>
-            </article>
-          ))}</div>
-        </section>
-
-        <section className={styles.founder} id="curators" aria-labelledby="maryangel">
-          <div className={styles.founderInner}>
-            <figure className={styles.founderVisual}>
-              <img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu, Ryravel founder and lead curator" width="1400" height="1750" loading="lazy" />
-              <figcaption>Maryangel Ajuzieogu</figcaption>
-            </figure>
-            <div>
-              <span className={styles.label}>Founder &amp; lead curator</span>
-              <h2 id="maryangel">Maryangel<br />Ajuzieogu</h2>
-              <p className={styles.founderRole}>Every journey is designed directly by the founder.</p>
-              <div className={styles.founderBody}>
-                <p>Ryravel was founded on the belief that the right journey can revise a life. I am not building this for people chasing a nicer photo. I am building it for people who have already had that trip, the well-reviewed, well-located, perfectly nice trip, and come home no different, the way I did.</p>
-                <p>You can travel and stay exactly who you were. Or the trip can be built with enough intention that you do not. I have done both. I know which one I am building now.</p>
-                <p className={styles.founderPull}>Not thread count. Intention.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.proof} aria-labelledby="about-proof">
-          <span className={styles.label}>Proof</span>
-          <h2 id="about-proof">They arrived one way.<br /><em>They returned another.</em></h2>
-          <div className={styles.proofCard}>
-            <div className={styles.proofBefore}>
-              <span className={styles.proofTag}>They arrived</span>
-              <p className={styles.proofText}>Running on empty. Could not remember the last time she felt present. Her body had been saying no for months while her mind kept saying yes.</p>
-              <p className={styles.proofMeta}>Exhausted arc · Full Tanzania Restoration</p>
-            </div>
-            <div className={styles.proofAfter}>
-              <span className={styles.proofTag}>They returned</span>
-              <p className={styles.proofText}>She slept. Really slept. For the first time in two years. She stopped checking her phone before she got out of bed. The first hour of the day now belongs to her.</p>
-              <p className={styles.proofMeta}>Day 30 · Return Score: 8 to 3</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section className={styles.bottomCta} aria-labelledby="about-begin">
-        <span className={styles.label}>Begin</span>
-        <h2 id="about-begin">Your return starts<br />before you leave.</h2>
-        <p>Every journey is designed for who you become. Tell us where you are, and we will design the return.</p>
-        <div className={styles.ctaActions}><Link className={styles.primaryButton} href="/request">Begin the conversation</Link><Link className={styles.secondaryButton} href="/journeys">Explore the journeys</Link></div>
-      </section>
-    </main>
-  );
+  const aboutJsonLd = { "@context": "https://schema.org", "@type": "AboutPage", "@id": "https://ryravel.com/about#about-page", url: "https://ryravel.com/about", name: "Our Approach | Ryravel", isPartOf: { "@id": "https://ryravel.com/#website" }, about: { "@id": "https://ryravel.com/#organization" }, mentions: { "@type": "Person", "@id": "https://ryravel.com/about#maryangel", name: "Maryangel Ajuzieogu", url: "https://ryravel.com/about#maryangel", image: "https://ryravel.com/people/maryangel-ajuzieogu.webp", worksFor: { "@id": "https://ryravel.com/#organization" } } };
+  return <main className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd).replace(/</g, "\\u003c") }} />
+    <section className={styles.hero}><div className={styles.wrap}><nav className={styles.crumb} aria-label="Breadcrumb"><Link href="/">Ryravel</Link> / Our approach</nav><span className={styles.eyebrow}>Our approach</span><h1>Ryravel began with<br /><em>the trip that did not work.</em></h1><p>A beautiful place is not enough. A journey has to understand who you are when you leave, and what you need to come back to.</p><div className={styles.actions}><a className={styles.button} href="#story">Read the story ↓</a><a className={styles.outline} href="#method">How we design</a></div></div></section>
+    <section className={styles.section} id="story"><div className={`${styles.wrap} ${styles.story}`}><div><span className={styles.eyebrow}>The trip that did not work</span><h2>I needed quiet.<br /><em>I booked the opposite.</em></h2></div><div><div className={styles.letter}><p>I needed quiet. I booked seven nights at a busy resort in Zanzibar and let the destination decide everything else.</p><p>I came home more tired than I left.</p><p>Days later, standing in my kitchen, I understood the trip was planned for the opposite of what I needed. <em>That is why Ryravel exists.</em></p></div><p className={styles.signature}>Maryangel <span>Founder, Ryravel</span></p><p>So every Ryravel journey starts where mine should have: with what you are going through. The destination comes last.</p></div></div></section>
+    <section className={styles.section}><div className={styles.wrap}><div className={styles.sectionHead}><span className={styles.eyebrow}>What we do</span><h2>Travel for<br /><em>what you&apos;re going through.</em></h2><p>Ryravel designs private journeys and corporate retreats around what a person, a couple, a family or a team has been going through. Not around a place on a list.</p></div><div className={styles.cards}>{offerings.map(([title, copy, href, label], index) => <article className={styles.card} key={title}><span className={styles.number}>0{index + 1}</span><h3>{title}</h3><p>{copy}</p><Link href={href}>{label} →</Link></article>)}</div></div></section>
+    <section className={styles.section} id="method"><div className={styles.wrap}><div className={styles.sectionHead}><span className={styles.eyebrow}>The Ryravel method</span><h2>Travel designed backwards<br />from <em>The Return.</em></h2><p>We plan the trip around the life you come back to, not only the days you are away.</p></div><div className={`${styles.cards} ${styles.four}`}>{method.map(([title, copy], index) => <article className={styles.card} key={title}><span className={styles.number}>0{index + 1}</span><h3>{title}</h3><p>{copy}</p>{index === 3 && <Link href="/the-return">How The Return works →</Link>}</article>)}</div></div></section>
+    <section className={styles.section}><div className={styles.wrap}><div className={styles.sectionHead}><span className={styles.eyebrow}>Plainly</span><h2>What we do,<br />and what <em>we won&apos;t claim.</em></h2></div><div className={styles.split}><article><h3>What we do</h3><ul><li>Listen before we suggest anywhere</li><li>Say no to beautiful places that do not fit what you need</li><li>Tell you honestly when a destination is outside what we know well</li><li>Design for the life you return to, not only the trip</li></ul></article><article><h3>What we won&apos;t claim</h3><ul><li>That a trip will cure burnout or fix a life</li><li>That any change is guaranteed to last</li><li>Reviews, results or stories we cannot show honestly</li></ul></article></div><Link className={styles.more} href="/case-studies">See our case studies →</Link></div></section>
+    <section className={styles.section} id="curators"><div className={`${styles.wrap} ${styles.founder}`}><figure><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu, Ryravel founder and lead curator" width="1400" height="1750" loading="lazy" /></figure><div><span className={styles.eyebrow}>Founder &amp; lead curator</span><h2 id="maryangel">Maryangel<br /><em>Ajuzieogu</em></h2><p>Every Ryravel journey is designed directly by Maryangel.</p><p>She builds for people who have already taken the well-reviewed trip and came home unchanged.</p><blockquote>You can travel and stay exactly who you were. Or the trip can be built with enough intention that you do not. <em>I have done both.</em></blockquote><p className={styles.tagline}>Not thread count. <em>Intention.</em></p><div className={styles.founderLinks}><Link href="/passage">Read Passage, her writing →</Link><Link href="/careers">Work with us →</Link></div></div></div></section>
+    <section className={styles.closing}><div className={styles.wrap}><span className={styles.eyebrow}>Begin</span><h2>Tell us what<br /><em>you&apos;re going through.</em></h2><p>Every journey starts with one conversation. Nothing is booked until you are ready.</p><div className={styles.actions}><Link className={styles.button} href="/journeys">Explore journeys</Link><Link className={styles.outline} href="/#feeling-quiz">Tell us how you want to feel →</Link></div></div></section>
+  </main>;
 }
