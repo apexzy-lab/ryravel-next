@@ -57,3 +57,20 @@
 .actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 @media (max-width: 1000px) { .fourGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .threeGrid { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .wrap { width: calc(100% - 3rem); } .hero { padding: 7rem 0 4rem; } .breadcrumb { margin-bottom: 3rem; } .section, .briefSection { padding: 4rem 0; } .twoGrid, .fourGrid, .briefGrid { grid-template-columns: 1fr; } .card, .listPanel, .preview { padding: 2rem; } .actions { flex-direction: column; } .actions > * { width: 100%; } }
+
+/* Match the adjacent family, honeymoon and wellness service pages. */
+.page{--ink:#12110f;--paper:#f8f5f0;--muted:#6f6962;--line:#dcd4ca;--gold:#c43d31;--coral:#c43d31}
+.hero,.cta{background:#12110f;color:#f8f5ef}
+.hero{border-bottom-color:rgba(255,255,255,.12)}
+.hero p,.hero .breadcrumb{color:#bdb4aa}
+.hero h1{font-size:clamp(54px,7vw,104px);letter-spacing:-.045em}
+.hero h1,.sectionHead h2,.cta h2,.card h3,.listPanel h3,.preview h3,.faq summary{font-family:var(--font-serif)}
+.eyebrow,.number,.brandline{color:#e8574a}
+.card,.listPanel{background:#fbf8f3}
+.briefSection{background:#f0ebe4}
+.button{background:#c43d31;color:#fff}
+.button:hover{background:#a83128}
+.hero .outlineButton,.cta .outlineButton{border-color:#f8f5ef;color:#f8f5ef}
+.hero .outlineButton:hover,.cta .outlineButton:hover{background:rgba(255,255,255,.08)}
+.cta p{color:#bdb4aa}
+.page a:focus-visible,.page summary:focus-visible{outline:2px solid #c43d31;outline-offset:4px}

@@ -6,3 +6,17 @@
 .cards{background:var(--line);border:1px solid var(--line);display:grid;gap:1px;grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--paper);padding:40px 32px}.number{color:var(--muted);display:block;font-family:var(--font-editorial);font-size:16px;margin-bottom:30px}.card h3{font-size:30px;margin-bottom:16px}.card p{color:var(--muted);font-size:15px}.card a,.more,.founderLinks a{border-bottom:1px solid var(--accent);color:var(--accent);display:inline-block;font-size:13px;margin-top:24px;padding-bottom:4px}
 .split{display:grid;gap:1px;grid-template-columns:1fr 1fr;background:var(--line);border:1px solid var(--line)}.split article{background:var(--card);padding:42px}.split h3{font-size:30px;margin-bottom:20px}.split ul{color:var(--muted);list-style:none}.split li{border-bottom:1px solid var(--line);padding:12px 0}.split li:last-child{border-bottom:0}.founder{align-items:center;display:grid;gap:80px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.founder figure{background:#ddd2c3;aspect-ratio:3/4;overflow:hidden}.founder img{height:100%;object-fit:cover;object-position:center 30%;width:100%}.founder h2{margin-bottom:25px}.founder p{color:var(--muted);margin-bottom:18px}.founder blockquote{border-left:2px solid var(--accent);font-size:clamp(26px,2.6vw,36px);margin:30px 0;padding-left:26px}.founder .tagline{color:var(--ink);font-family:var(--font-editorial);font-size:27px}.founderLinks{display:flex;flex-wrap:wrap;gap:20px}.closing{text-align:center;padding:125px 0}.closing p{color:var(--muted);margin:24px auto 0;max-width:550px}.closing .actions{justify-content:center}
 @media(max-width:900px){.story,.founder{gap:44px;grid-template-columns:1fr}.four{grid-template-columns:repeat(2,1fr)}.founder figure{max-width:540px}}@media(max-width:650px){.wrap{padding-inline:22px}.hero,.section,.closing{padding-block:76px}.cards,.four,.split{grid-template-columns:1fr}.card,.split article{padding:30px}.founder blockquote{font-size:27px}}
+
+/* Ryravel's shared dark hero, coral actions and Playfair headings. */
+.page{--paper:#f8f5f0;--alternate:#f0ebe4;--card:#fbf8f3;--ink:#12110f;--muted:#6f6962;--line:#dcd4ca;--accent:#c43d31}
+.page h1,.page h2,.page h3,.page blockquote{font-family:var(--font-serif)}
+.hero,.closing{background:#12110f;color:#f8f5ef}
+.hero p,.hero .crumb,.closing p{color:#bdb4aa}
+.hero .eyebrow,.closing .eyebrow{color:#e8574a}
+.button,.outline{border-radius:0;font-size:11px;font-weight:700;letter-spacing:.13em;min-height:50px;padding:15px 24px;text-transform:uppercase}
+.button{background:var(--accent);border-color:var(--accent);color:#fff}
+.button:hover{background:#a83128;opacity:1}
+.hero .outline,.closing .outline{border-color:#f8f5ef;color:#f8f5ef}
+.hero .outline:hover,.closing .outline:hover{background:rgba(255,255,255,.08);opacity:1}
+.card{background:var(--card)}
+.page a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
