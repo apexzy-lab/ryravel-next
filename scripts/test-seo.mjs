@@ -320,10 +320,15 @@ check(read("app/passage/page.jsx").includes('href="/passage/does-your-relationsh
 check(existsSync(join(root, "public/images/passage-reawakening-story.jpg")) && reawakeningStory.includes('alt="Two people walking together beneath trees in warm evening light"') && reawakeningStory.includes('datePublished: "2026-11-13"'), "Eleventh Passage story uses the supplied photograph and dated Article schema");
 check(reawakeningStory.includes("The Reawakening · Story 11") && !reawakeningStory.includes("Frequently asked questions") && !reawakeningStory.includes("const faqs"), "Eleventh Passage article is a Reawakening story, not a guide or FAQ");
 check(reawakeningStory.includes("illustrative, not client accounts") && reawakeningStory.includes("not a couples therapist"), "Eleventh Passage story separates illustration and travel from clinical relationship support");
+const retreatAfterLayoffs = read("app/passage/should-you-hold-a-company-retreat-after-layoffs/page.jsx");
+check(read("app/passage/page.jsx").includes('href="/passage/should-you-hold-a-company-retreat-after-layoffs"') && passageInventory.includes('"/passage/should-you-hold-a-company-retreat-after-layoffs"'), "Twelfth Passage essay is linked and in the sitemap");
+check(existsSync(join(root, "public/images/passage-company-retreat-after-layoffs.jpg")) && retreatAfterLayoffs.includes('alt="Elephants crossing a grassy landscape beneath a wide blue sky"') && retreatAfterLayoffs.includes('datePublished: "2026-12-28"'), "Twelfth Passage essay uses the supplied photograph and dated Article schema");
+check(retreatAfterLayoffs.includes("The Restoration · Essay 12") && retreatAfterLayoffs.includes('genre: "Essay"') && !retreatAfterLayoffs.includes("const faqs"), "Twelfth Passage article is an essay, not a guide or FAQ");
+check(retreatAfterLayoffs.includes("editorial judgment, not a research-backed deadline") && retreatAfterLayoffs.includes("not a fixed-price cure"), "Twelfth Passage essay qualifies timing and retreat pricing claims");
 check(read("app/sitemap.js").includes("passageArticles.map") && read("app/sitemap.js").includes("lastModified: article.modified") && read("app/sitemap.js").includes("images: [absoluteUrl(article.image)]"), "Passage sitemap entries expose article dates and images");
 check(read("app/passage/page.jsx").includes("buildPassageCollectionSchema") && read("app/passage/schema.js").includes('"@type": "BreadcrumbList"') && read("app/passage/schema.js").includes('"@type": "ItemList"'), "Passage pages expose connected publication and breadcrumb schema");
 check(read("app/llms.txt/route.js").includes("passageArticles.map"), "Optional AI reading guide lists the published Passage articles");
-check(passageArticles.length === 11 && new Set(passageArticles.map(({ path }) => path)).size === 11, "Passage inventory contains eleven unique published articles");
+check(passageArticles.length === 12 && new Set(passageArticles.map(({ path }) => path)).size === 12, "Passage inventory contains twelve unique published articles");
 const collectionGraph = buildPassageCollectionSchema()["@graph"];
 check(collectionGraph.find((node) => node["@type"] === "ItemList")?.itemListElement.length === passageArticles.length, "Passage collection schema lists every published article");
 for (const article of passageArticles) {

@@ -78,8 +78,14 @@ export default function PassagePage() {
         </section>
 
         <section className={styles.issue} id="issue-01" aria-labelledby="issue-title">
-          <div className={styles.issueHeader}><h2 id="issue-title">The Restoration</h2><span>Story 09 and essays 04 to 08</span></div>
+          <div className={styles.issueHeader}><h2 id="issue-title">The Restoration</h2><span>Stories &amp; essays</span></div>
           <div className={styles.articleRow}>
+            <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
+              <Link className={styles.articleCardLink} href="/passage/should-you-hold-a-company-retreat-after-layoffs">
+                <div className={`${styles.articleVisual} ${styles.retreatAfterLayoffsPhoto}`} role="img" aria-label="Elephants crossing a grassy landscape beneath a wide blue sky" />
+                <div className={styles.articleCardContent}><span className={styles.tag}>The Restoration · Essay 12</span><h3>Should You Hold a Company Retreat <em>After Layoffs?</em></h3><p>The room is quieter now. What leaders do with that quiet matters more than the event they plan.</p><span className={styles.articleRead}>Read the essay →</span></div>
+              </Link>
+            </article>
             <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
               <Link className={styles.articleCardLink} href="/passage/signs-you-need-a-restoration-trip">
                 <div className={`${styles.articleVisual} ${styles.restorationStoryPhoto}`} role="img" aria-label="A small frog peeking through sunlit reeds" />

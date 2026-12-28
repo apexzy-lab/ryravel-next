@@ -69,6 +69,7 @@
 .articleVisual.leaderPhoto { background: url('/images/passage-senior-leader-burnout.jpg') center 44% / cover no-repeat; }
 .articleVisual.executiveVacationPhoto { background: url('/images/passage-executive-vacation.webp') center 54% / cover no-repeat; }
 .articleVisual.restorationStoryPhoto { background: url('/images/passage-restoration-story.jpg') center 47% / cover no-repeat; }
+.articleVisual.retreatAfterLayoffsPhoto { background: url('/images/passage-company-retreat-after-layoffs.jpg') center 53% / cover no-repeat; }
 .articleVisual.unleashingStoryPhoto { background: url('/images/passage-unleashing-story.jpg') center 63% / cover no-repeat; }
 .articleVisual.reawakeningStoryPhoto { background: url('/images/passage-reawakening-story.jpg') center 49% / cover no-repeat; }
 .articleCardFeatured { grid-column: 1 / -1; padding: 0; }

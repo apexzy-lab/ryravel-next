@@ -75,4 +75,11 @@ export const passageArticles = [
     modified: "2026-11-13",
     section: "The Reawakening",
   },
+  {
+    title: "Should You Hold a Company Retreat After Layoffs?",
+    path: "/passage/should-you-hold-a-company-retreat-after-layoffs",
+    image: "/images/passage-company-retreat-after-layoffs.jpg",
+    modified: "2026-12-28",
+    section: "The Restoration",
+  },
 ];
