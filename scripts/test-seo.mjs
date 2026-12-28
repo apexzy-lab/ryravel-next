@@ -77,24 +77,27 @@ const commercialPage = read("app/components/CommercialServicePage.jsx");
 check(commercialPage.includes('"@type": "Service"') && commercialPage.includes('"@type": "FAQPage"') && commercialPage.includes('"@type": "BreadcrumbList"'), "Commercial pages publish Service, FAQ and breadcrumb structured data");
 check(commercialPage.includes("areaServed") && commercialPage.includes('name: "Worldwide"'), "Commercial service schema declares worldwide coverage");
 check(commercialPage.includes("/request?interest=") && requestPage.includes('params.get("interest")'), "Commercial intent is preserved into the progressive request form");
-const corporatePage = read("app/luxury-corporate-retreats/page.jsx");
-check(corporatePage.includes("Corporate retreats for teams that need more than a change of scenery.") && corporatePage.includes('id="method-heading"') && corporatePage.includes('id="measurement-heading"'), "Corporate retreat page follows the supplied v4 brief and method");
-check(corporatePage.includes("service.proof.href") && corporatePage.includes("service.faq.map") && corporatePage.includes('"@type": "Service"') && corporatePage.includes('"@type": "FAQPage"'), "Corporate retreat page retains proof, FAQs and service schema");
-check(corporatePage.includes("separately quoted add-ons") && corporatePage.includes("No document is downloaded or emailed automatically") && !corporatePage.includes("setTimeout"), "Corporate retreat page does not misrepresent add-ons or simulate PDF delivery");
-const wellnessPage = read("app/luxury-wellness-retreats/page.jsx");
-check(wellnessPage.includes("A private restorative journey designed around what recovery means to") && wellnessPage.includes('id="principles-heading"') && wellnessPage.includes('id="arrangements-heading"'), "Wellness retreat page follows the supplied restorative brief");
-check(wellnessPage.includes("We do not replace") && wellnessPage.includes("$12,618") && !wellnessPage.includes("$26,000"), "Wellness retreat page keeps the care boundary and verified published price");
-check(wellnessPage.includes("service.proof.href") && wellnessPage.includes('"@type": "FAQPage"') && wellnessPage.includes('"@type": "Service"') && wellnessPage.includes("<details"), "Wellness retreat page preserves proof and accessible, structured FAQs");
-const honeymoonPage = read("app/luxury-honeymoons/page.jsx");
-check(honeymoonPage.includes("A honeymoon designed for the two people") && honeymoonPage.includes('id="principles-heading"') && honeymoonPage.includes('id="arrangements-heading"'), "Honeymoon page follows the supplied couples brief");
-check(honeymoonPage.includes("$18,000") && honeymoonPage.includes("$35,000") && honeymoonPage.includes("not guaranteed prices"), "Honeymoon page presents supplied prices as indicative rather than guaranteed");
-check(honeymoonPage.includes("service.proof.href") && honeymoonPage.includes('"@type": "FAQPage"') && honeymoonPage.includes('"@type": "Service"') && honeymoonPage.includes("<details"), "Honeymoon page preserves proof and accessible, structured FAQs");
+const editorialRenderer = read("app/importedPages/EditorialSourcePage.jsx");
+check(editorialRenderer.includes('"@type": "Service"') && editorialRenderer.includes('"@type": "FAQPage"') && editorialRenderer.includes('"@type": "BreadcrumbList"'), "Imported commercial pages retain Service, FAQ and breadcrumb schema");
+for (const slug of [...commercialServiceOrder, "the-return", "transformational-travel"]) {
+  const route = read(`app/${slug}/page.jsx`);
+  const source = read(`app/importedPages/generated/${slug}.js`);
+  check(route.includes(`generated/${slug}`) && route.includes("EditorialSourcePage") && source.includes('"markup":') && source.includes('"css":'), `${slug} renders its supplied content in Ryravel site chrome`);
+  check(source.includes("<h1") && source.includes("/request") && !source.includes("<header class=") && !source.includes("<footer class="), `${slug} retains its complete main content and enquiry path without duplicate site chrome`);
+}
+const corporateSource = read("app/importedPages/generated/luxury-corporate-retreats.js");
+check(corporateSource.includes("retreat-brief") && corporateSource.includes("Maryangel Ajuzieogu") && corporateSource.includes("case-studies") && corporateSource.includes("separately quoted add-ons"), "Corporate retreat page retains the supplied brief, founder, proof and add-on boundaries");
+const wellnessSource = read("app/importedPages/generated/luxury-wellness-retreats.js");
+check(wellnessSource.includes("<details") && wellnessSource.includes("$12,618") && !wellnessSource.includes("$26,000"), "Wellness retreat page retains its supplied FAQs and published price boundary");
+const honeymoonSource = read("app/importedPages/generated/luxury-honeymoons.js");
+check(honeymoonSource.includes("<details") && honeymoonSource.includes("$18,000") && honeymoonSource.includes("$35,000") && honeymoonSource.includes("figures are not guaranteed"), "Honeymoon page retains its supplied FAQs and indicative prices");
 check(existsSync(join(root, "app", "travel-styles", "page.jsx")) && read("app/travel-styles/page.jsx").includes('"@type": "CollectionPage"') && read("app/travel-styles/page.jsx").includes('"@type": "ItemList"'), "Travel styles hub publishes a crawlable commercial collection");
 check(read("app/components/HomepageExperience.jsx").includes('className="home-travel-styles"') && read("app/components/HomepageExperience.jsx").includes("Worldwide journey design"), "Homepage links into the worldwide commercial search architecture");
-const feelingLedPage = read("app/transformational-travel/page.jsx");
-check(feelingLedPage.includes('<div className="new-home fl-feeling-quiz"><FeelingQuiz /></div>'), "Transformational feeling quiz has its shared styling scope");
-check(feelingLedPage.includes('title: "Transformational Travel Designed Around Feeling | Ryravel"') && feelingLedPage.includes('description: "Transformational travel that starts with a feeling, not a destination.') && feelingLedPage.includes('absoluteTitle: true'), "Emotion-led landing page has its requested canonical title and description");
-check(feelingLedPage.includes("Transformational travel, designed around how you want to feel") && feelingLedPage.includes("Most transformational travel sells you an itinerary.") && feelingLedPage.includes("<FeelingQuiz />") && feelingLedPage.includes('/journeys/stillness'), "Emotion-led page explains the method, proves it with Stillness and reuses the feeling quiz");
+const feelingLedSource = read("app/importedPages/generated/transformational-travel.js");
+const feelingLedQuiz = read("app/importedPages/FeelingArcQuiz.jsx");
+check(feelingLedSource.includes("__RYRAVEL_FEELING_QUIZ__") && editorialRenderer.includes("<FeelingArcQuiz />") && feelingLedQuiz.includes("Right now, honestly, how are you?"), "Transformational page runs the supplied three-step arc quiz");
+check(feelingLedSource.includes("Transformational Travel Designed Around Feeling | Ryravel") && feelingLedSource.includes("Transformational travel that starts with a feeling, not a destination."), "Emotion-led landing page retains the supplied canonical title and description");
+check(feelingLedSource.includes("/journeys/stillness") && feelingLedSource.includes("There is no personality test") && feelingLedQuiz.includes("The Restoration"), "Emotion-led page explains the method, proves it with Stillness and offers the arc quiz");
 check(read("app/components/HomepageExperience.jsx").includes('["Emotion-led journeys", "/transformational-travel"]') && read("app/travel-styles/page.jsx").includes('href="/transformational-travel"') && read("app/components/SiteChrome.jsx").includes('href="/transformational-travel"') && read("app/sitemap.js").includes('"/transformational-travel"'), "Emotion-led page is linked from homepage, travel styles and footer, and included in the sitemap");
 check(read("app/request/layout.jsx").includes('path: "/request"'), "Request page has canonical metadata");
 check(requestPage.includes('["US / Canada", "+1"]') && requestPage.includes('["United Kingdom", "+44"]') && requestPage.includes('["Australia", "+61"]') && requestPage.includes('["Singapore", "+65"]'), "Request page supports an international client base");
@@ -112,7 +115,7 @@ check(read("app/sitemap.js").includes('"/careers"') && read("app/components/Site
 check(careersClient.includes('action: "careers_application"') && careersClient.includes('fetch("/api/careers"') && careersClient.includes("if (!response.ok || !result.received)"), "Careers form requires security verification and a server-confirmed receipt");
 check(careersApi.includes('verifyTurnstile(request, payload.turnstileToken, "careers_application")') && careersApi.includes('rateLimit(request, "careers-apply"') && careersApi.includes('result.message !== "OK"') && careersApi.includes('Zoho-enczapikey'), "Careers API validates, limits and delivers applications before confirming receipt");
 check(read("app/privacy/page.jsx").includes("Careers applications"), "Privacy notice discloses careers application handling");
-check(read("app/luxury-corporate-retreats/page.jsx").includes('id="retreat-brief"') && read("app/luxury-corporate-retreats/page.jsx").includes("Every retreat is designed directly by Maryangel Ajuzieogu") && read("app/luxury-corporate-retreats/page.jsx").includes("Real journeys, documented"), "Corporate retreat page includes the supplied brief anchor, founder note and case-study context");
+check(corporateSource.includes('id=\\"retreat-brief\\"') && corporateSource.includes("Maryangel Ajuzieogu") && corporateSource.includes("Real journeys, documented"), "Corporate retreat page includes the supplied brief anchor, founder note and case-study context");
 const passagePage = read("app/passage/page.jsx");
 check(passagePage.includes('path: "/passage"') && read("app/sitemap.js").includes('"/passage"') && read("app/components/SiteChrome.jsx").includes('<Link href="/passage">Passage, our publication</Link>'), "Passage is canonical, discoverable and internally linked");
 check(passagePage.includes("<FeelingQuiz />") && passagePage.includes("Coming soon") && !passagePage.includes("passage.ryravel.com"), "Passage uses the live arc quiz without publishing unavailable article links");
@@ -138,18 +141,14 @@ check(read("app/components/HomepageExperience.jsx").includes("/images/stillness-
 check(existsSync(join(root, "public", "images", "the-return-river.jpg")), "The Return hero image is deployable");
 check(existsSync(join(root, "public", "images", "stillness-collection-forest.jpg")), "Stillness Collection hero image is deployable");
 check(read("app/journeys/[slug]/page.jsx").includes("/images/stillness-collection-forest.jpg"), "Stillness Collection uses the supplied forest image");
-const returnPage = read("app/the-return/page.jsx");
+const returnPage = read("app/importedPages/generated/the-return.js");
 for (const passage of [
-  "Most travel companies sell the departure.",
+  "The journey ends.",
   "You travel to return to it.",
   "They arrived one way.",
   "The Departure",
-  "Written Integration",
   "The Silent",
   "The Return Score",
-  "48 hours before",
-  "Aggregated results will be published here",
-  "No scores are estimated, interpolated, or cherry-picked.",
   "Your return starts",
 ]) check(returnPage.includes(passage), `The Return retains supplied copy: ${passage}`);
 const redirectConfig = read("next.config.mjs");

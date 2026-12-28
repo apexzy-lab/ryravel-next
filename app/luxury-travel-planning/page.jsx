@@ -1,7 +1,9 @@
-import CommercialServicePage from "../components/CommercialServicePage";
-import { commercialServices } from "../commercialServices";
-import { buildMetadata } from "../seo";
+import EditorialSourcePage from "../importedPages/EditorialSourcePage";
+import source from "../importedPages/generated/luxury-travel-planning";
+import { editorialMetadata, editorialService } from "../importedPages/route";
 
-const service = commercialServices["luxury-travel-planning"];
-export const metadata = buildMetadata({ title: service.metaTitle, description: service.description, path: `/${service.slug}`, keywords: service.keywords });
-export default function Page() { return <CommercialServicePage service={service} related={[commercialServices["luxury-family-travel"], commercialServices["luxury-honeymoons"], commercialServices["luxury-wellness-retreats"]]} />; }
+export const metadata = editorialMetadata(source, "/luxury-travel-planning", "luxury-travel-planning");
+
+export default function LuxuryTravelPlanningPage() {
+  return <EditorialSourcePage source={source} path="/luxury-travel-planning" service={editorialService("luxury-travel-planning")} />;
+}

@@ -1,0 +1,51 @@
+.ryravel-source-page {
+  --bg: #14120f;
+  --bg-alt: #1b1916;
+  --card: #211f1b;
+  --ink: #f8f5ef;
+  --muted: #aaa198;
+  --line: rgba(248,245,239,.14);
+  --accent: #e8574a;
+  --accent-ink: #fff;
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+  --max: 1180px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.ryravel-source-page :is(h1,h2,h3,h4) { font-family: var(--font-serif); }
+.ryravel-source-page :is(h1,h2,h3) em { color: var(--accent); }
+.ryravel-source-page .btn {
+  background: #c43d31;
+  border: 1px solid #c43d31;
+  border-radius: 0;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  min-height: 50px;
+  padding: 15px 24px;
+  text-transform: uppercase;
+}
+.ryravel-source-page .btn:hover { background: #a83128; opacity: 1; }
+.ryravel-source-page .btn.ghost { background: transparent; border-color: currentColor; color: var(--ink); }
+.ryravel-source-page :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ryravel-source-page .rhero-img { background: url('/journeys/the-reset/zanzibar-beach.jpg') center 48% / cover no-repeat; }
+.ryravel-source-page .hero { background: #12110f; }
+.ryravel-source-page .card { background: var(--card); }
+[data-theme="light"] .ryravel-source-page {
+  --bg: #f8f5f0;
+  --bg-alt: #f0ebe4;
+  --card: #fbf8f3;
+  --ink: #12110f;
+  --muted: #6f6962;
+  --line: #dcd4ca;
+  --accent: #c43d31;
+  --accent-ink: #fff;
+}
+[data-theme="light"] .ryravel-source-page .hero { background: #f8f5f0; }
+[data-theme="light"] .ryravel-source-page .btn.ghost { color: #12110f; }
