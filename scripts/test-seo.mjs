@@ -337,12 +337,14 @@ check(existsSync(join(root, "public/images/passage-company-retreat-after-layoffs
 check(retreatAfterLayoffs.includes("The Restoration · Essay 12") && retreatAfterLayoffs.includes('genre: "Essay"') && !retreatAfterLayoffs.includes("const faqs"), "Twelfth Passage article is an essay, not a guide or FAQ");
 check(retreatAfterLayoffs.includes("editorial judgment, not a research-backed deadline") && retreatAfterLayoffs.includes("not a fixed-price cure"), "Twelfth Passage essay qualifies timing and retreat pricing claims");
 check(retreatAfterLayoffs.includes('href="/luxury-corporate-retreats"') && !retreatAfterLayoffs.includes('href="/corporate-retreats"'), "Twelfth Passage essay links to the published corporate retreat page");
+check(read("app/passage/page.jsx").includes("Latest · The Restoration · Essay 12") && read("app/passage/passage.module.css").includes(".featuredPhoto { background: url('/images/passage-company-retreat-after-layoffs.jpg')") && read("app/passage/page.jsx").includes("The Category · Essay 01"), "Latest Passage essay is featured while Essay 01 remains in the archive");
 check(read("app/sitemap.js").includes("passageArticles.map") && read("app/sitemap.js").includes("lastModified: article.modified") && read("app/sitemap.js").includes("images: [absoluteUrl(article.image)]"), "Passage sitemap entries expose article dates and images");
 check(read("app/passage/page.jsx").includes("buildPassageCollectionSchema") && read("app/passage/schema.js").includes('"@type": "BreadcrumbList"') && read("app/passage/schema.js").includes('"@type": "ItemList"'), "Passage pages expose connected publication and breadcrumb schema");
 check(read("app/llms.txt/route.js").includes("passageArticles.map"), "Optional AI reading guide lists the published Passage articles");
 check(passageArticles.length === 12 && new Set(passageArticles.map(({ path }) => path)).size === 12, "Passage inventory contains twelve unique published articles");
 const collectionGraph = buildPassageCollectionSchema()["@graph"];
 check(collectionGraph.find((node) => node["@type"] === "ItemList")?.itemListElement.length === passageArticles.length, "Passage collection schema lists every published article");
+check(collectionGraph.find((node) => node["@type"] === "ItemList")?.itemListElement[0]?.url === "https://ryravel.com/passage/should-you-hold-a-company-retreat-after-layoffs", "Passage collection schema puts the latest featured essay first");
 for (const article of passageArticles) {
   const source = read(`app${article.path}/page.jsx`);
   const url = `https://ryravel.com${article.path}`;

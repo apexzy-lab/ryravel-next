@@ -2,8 +2,8 @@ import { absoluteUrl, SITE_URL } from "../seo.js";
 import { passageArticles } from "./articles.js";
 
 export function buildPassageCollectionSchema() {
-  // The featured first essay appears above the newest-to-oldest article grid.
-  const displayOrder = [passageArticles[0], ...passageArticles.slice(1).reverse()];
+  // The latest article is featured above the newest-to-oldest article grid.
+  const displayOrder = passageArticles.slice().reverse();
   return {
     "@context": "https://schema.org",
     "@graph": [

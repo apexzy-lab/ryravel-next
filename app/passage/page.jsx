@@ -44,11 +44,11 @@ export default function PassagePage() {
           <article className={styles.featuredCard}>
             <div className={`${styles.featuredVisual} ${styles.featuredPhoto}`} aria-hidden="true" />
             <div className={styles.featuredContent}>
-              <span className={styles.tag}>Issue 01 · The Category · Published</span>
-              <h2 id="featured-title">Transformational Travel vs. a Wellness Retreat:<br /><em>What Is the Difference?</em></h2>
-              <p className={styles.featuredDek}>Rest and change can both matter. The question is which kind of journey meets you where you are, and what will help its benefits last after you return.</p>
-              <p className={styles.meta}>By Maryangel Ajuzieogu · October 25, 2026</p>
-              <Link className={styles.readArticle} href="/passage/transformational-travel-vs-wellness-retreat">Read the essay <span aria-hidden="true">→</span></Link>
+              <span className={styles.tag}>Latest · The Restoration · Essay 12</span>
+              <h2 id="featured-title">Should You Hold a Company Retreat<br /><em>After Layoffs?</em></h2>
+              <p className={styles.featuredDek}>The room is quieter now. What leaders do with that quiet matters more than the event they plan.</p>
+              <p className={styles.meta}>By Maryangel Ajuzieogu · December 28, 2026</p>
+              <Link className={styles.readArticle} href="/passage/should-you-hold-a-company-retreat-after-layoffs">Read the essay <span aria-hidden="true">→</span></Link>
             </div>
           </article>
         </section>
@@ -80,12 +80,6 @@ export default function PassagePage() {
         <section className={styles.issue} id="issue-01" aria-labelledby="issue-title">
           <div className={styles.issueHeader}><h2 id="issue-title">The Restoration</h2><span>Stories &amp; essays</span></div>
           <div className={styles.articleRow}>
-            <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
-              <Link className={styles.articleCardLink} href="/passage/should-you-hold-a-company-retreat-after-layoffs">
-                <div className={`${styles.articleVisual} ${styles.retreatAfterLayoffsPhoto}`} role="img" aria-label="Elephants crossing a grassy landscape beneath a wide blue sky" />
-                <div className={styles.articleCardContent}><span className={styles.tag}>The Restoration · Essay 12</span><h3>Should You Hold a Company Retreat <em>After Layoffs?</em></h3><p>The room is quieter now. What leaders do with that quiet matters more than the event they plan.</p><span className={styles.articleRead}>Read the essay →</span></div>
-              </Link>
-            </article>
             <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
               <Link className={styles.articleCardLink} href="/passage/signs-you-need-a-restoration-trip">
                 <div className={`${styles.articleVisual} ${styles.restorationStoryPhoto}`} role="img" aria-label="A small frog peeking through sunlit reeds" />
@@ -131,7 +125,7 @@ export default function PassagePage() {
         </section>
 
         <section className={styles.issue} aria-labelledby="earlier-essays-title">
-          <div className={styles.issueHeader}><h2 id="earlier-essays-title">More from Passage</h2><span>Essays 02 and 03</span></div>
+          <div className={styles.issueHeader}><h2 id="earlier-essays-title">More from Passage</h2><span>Essays 01 to 03</span></div>
           <div className={styles.articleRow}>
             <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
               <Link className={styles.articleCardLink} href="/passage/how-to-choose-a-transformational-travel-service-in-2027">
@@ -153,6 +147,12 @@ export default function PassagePage() {
                   <p>You changed the view, but the tiredness kept its seat. What the research says about coming home.</p>
                   <span className={styles.articleRead}>Read the essay →</span>
                 </div>
+              </Link>
+            </article>
+            <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
+              <Link className={styles.articleCardLink} href="/passage/transformational-travel-vs-wellness-retreat">
+                <div className={`${styles.articleVisual} ${styles.categoryPhoto}`} role="img" aria-label="Aerial view of a patterned forest canopy" />
+                <div className={styles.articleCardContent}><span className={styles.tag}>The Category · Essay 01</span><h3>Transformational Travel vs. a Wellness Retreat: <em>What Is the Difference?</em></h3><p>Rest and change can both matter. Which kind of journey meets you where you are?</p><span className={styles.articleRead}>Read the essay →</span></div>
               </Link>
             </article>
             {upcoming.map((article) => <article className={styles.articleCard} key={article.title}>

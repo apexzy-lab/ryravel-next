@@ -44,7 +44,7 @@
 .featuredCard { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr 1fr; }
 .featuredVisual { aspect-ratio: 4/3; background: linear-gradient(135deg,#1a1512 0%,#2a2018 50%,#1a1512 100%); min-width: 0; position: relative; }
 .featuredVisual::after { background: linear-gradient(to top,rgba(10,9,8,.6),transparent 50%); content: ""; inset: 0; position: absolute; }
-.featuredPhoto { background: url('/images/passage-transformational-wellness.jpg') center 46% / cover no-repeat; }
+.featuredPhoto { background: url('/images/passage-company-retreat-after-layoffs.jpg') center 53% / cover no-repeat; }
 .readArticle { align-self: flex-start; border-bottom: 1px solid var(--red-soft); color: var(--red-soft) !important; font-size: 11px; letter-spacing: .14em; margin-top: 2rem; padding-bottom: .4rem; text-transform: uppercase; }
 .featuredContent { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem,4vw,4rem); }
 .featuredContent .tag { margin-bottom: 1.25rem; }
@@ -61,6 +61,7 @@
 .articleVisual.warm { background: linear-gradient(135deg,#1a1512,#2a2018 50%,#1a1512); }
 .articleVisual.blue { background: linear-gradient(135deg,#0e1218,#161e28 50%,#0e1218); }
 .articleVisual.green { background: linear-gradient(135deg,#0a120e,#152018 50%,#0a120e); }
+.articleVisual.categoryPhoto { background: url('/images/passage-transformational-wellness.jpg') center 46% / cover no-repeat; }
 .articleVisual.vacationPhoto { background: url('/images/passage-vacation-rested.jpg') center 60% / cover no-repeat; }
 .articleVisual.servicePhoto { background: url('/images/passage-choose-service-2027.jpg') center 53% / cover no-repeat; }
 .articleVisual.burnoutPhoto { background: url('/images/passage-burnout-recovery.jpg') center 47% / cover no-repeat; }
@@ -69,7 +70,6 @@
 .articleVisual.leaderPhoto { background: url('/images/passage-senior-leader-burnout.jpg') center 44% / cover no-repeat; }
 .articleVisual.executiveVacationPhoto { background: url('/images/passage-executive-vacation.webp') center 54% / cover no-repeat; }
 .articleVisual.restorationStoryPhoto { background: url('/images/passage-restoration-story.jpg') center 47% / cover no-repeat; }
-.articleVisual.retreatAfterLayoffsPhoto { background: url('/images/passage-company-retreat-after-layoffs.jpg') center 53% / cover no-repeat; }
 .articleVisual.unleashingStoryPhoto { background: url('/images/passage-unleashing-story.jpg') center 63% / cover no-repeat; }
 .articleVisual.reawakeningStoryPhoto { background: url('/images/passage-reawakening-story.jpg') center 49% / cover no-repeat; }
 .articleCardFeatured { grid-column: 1 / -1; padding: 0; }
