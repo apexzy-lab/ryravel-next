@@ -28,7 +28,7 @@ assert.match(route, /AND EXISTS \(SELECT 1 FROM journey_enquiries WHERE id = \? 
 const listRoute = readFileSync(new URL("../app/api/admin/enquiries/route.js", import.meta.url), "utf8");
 assert.match(listRoute, /SELECT id, reference, created_at, deleted_at/);
 const desk = readFileSync(new URL("../app/curator-desk/CuratorDeskDemo.jsx", import.meta.url), "utf8");
-assert.match(desk, /Select all enquiries shown/);
+assert.match(desk, /Select all inquiries shown/);
 assert.match(desk, /setSelectedIds\(\[\]\)/);
 assert.match(desk, /purgePhrase !== "DELETE" \|\| !purgeAcknowledge/);
 assert.match(desk, /I have reviewed linked GTMCR contacts and any confirmed journey-notes consent/);
