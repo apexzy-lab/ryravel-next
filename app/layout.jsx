@@ -14,7 +14,7 @@ export const metadata = {
   applicationName: SITE_NAME,
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  keywords: ["bespoke luxury travel", "worldwide luxury travel", "private international journeys", "luxury travel designed around how you feel", "emotion-led travel", "private safaris", "luxury island escapes", "Tanzania luxury travel", "private Zanzibar journeys"],
+  keywords: ["bespoke luxury travel", "worldwide luxury travel", "private international journeys", "luxury travel designed around how you feel", "emotion-led travel", "private safaris", "Tanzania luxury travel", "private Zanzibar journeys"],
   robots: {
     index: true,
     follow: true,

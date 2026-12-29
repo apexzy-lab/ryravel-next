@@ -5,19 +5,11 @@ import { journeys } from "../data";
 import { trackFunnel } from "../lib/funnel";
 import { recordGoogleAdsLead } from "../lib/googleAds";
 import { NEWSLETTER_CHECKBOX_NOTICE } from "../lib/newsletter-consent";
+import { feelingArcs, openFeeling } from "../feelingArcs";
 
-const feelings = [
-  ["Exhausted", "I need to stop", "Running on empty. I need silence more than scenery and permission to be completely still."],
-  ["Restless", "I need to be pushed", "I have been careful for too long. I need a landscape that asks something of me."],
-  ["Disconnected", "I need to reconnect", "From someone I love, from myself, from a sense of what my life is actually for."],
-  ["Romantic", "Just the two of us", "Three days with no itinerary, just proximity. Designed for two people who want to find each other again."],
-  ["Curious", "I want to feel alive", "I want to be surprised by my own capacity. To encounter something I have no framework for yet."],
-  ["Celebratory", "This moment deserves it", "A milestone worth marking. Something that says: this chapter of your life was significant."],
-  ["Purposeful", "I am searching", "For clarity. For direction. For the version of myself I sense is there but cannot quite reach yet."],
-  ["Open", "I trust you to decide", "I do not know exactly what I need. That is why I am here. Let the curator ask the questions."],
-];
+const feelings = [...feelingArcs.map(({ feeling, choice }) => [feeling, choice]), [openFeeling.feeling, openFeeling.choice]];
 
-const budgets = ["$5,000 – $7,000", "$7,000 – $12,000", "$12,000 – $20,000", "$20,000 – $30,000", "$30,000+"];
+const budgets = ["$5,000 to $7,000", "$7,000 to $12,000", "$12,000 to $20,000", "$20,000 to $30,000", "$30,000+"];
 
 const arcToFeeling = {
   exhausted: "Exhausted",
@@ -142,7 +134,7 @@ export default function RequestPage() {
       setTravelMonth(new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" }).format(new Date(`${year}-${month}-01T00:00:00Z`)));
     }
     const party = params.get("party");
-    if (party) setPeople(party === "Solo traveller" ? "1 person" : party === "2 people sharing" ? "2 people" : party);
+    if (party) setPeople(party === "Solo traveler" ? "1 person" : party === "2 people sharing" ? "2 people" : party);
   }, []);
 
   useEffect(() => {
@@ -261,7 +253,7 @@ export default function RequestPage() {
       const result = await response.json();
       if (!response.ok) {
         if ([400, 422].includes(response.status)) trackFunnel("validation_error", { ...analyticsContext(), step: 3, error_fields: ["submission"] });
-        throw new Error(result.error || "Your enquiry could not be sent.");
+        throw new Error(result.error || "Your inquiry could not be sent.");
       }
       analyticsSubmitted.current = true;
       trackFunnel("enquiry_submitted", analyticsContext());
@@ -271,7 +263,7 @@ export default function RequestPage() {
       setSent(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (submissionError) {
-      setError(submissionError.message || "Your enquiry could not be sent. Please try again.");
+      setError(submissionError.message || "Your inquiry could not be sent. Please try again.");
       if (window.turnstile && turnstileWidget.current !== null) {
         window.turnstile.reset(turnstileWidget.current);
         setTurnstileToken("");
@@ -286,9 +278,9 @@ export default function RequestPage() {
       {sent ? (
         <section className="request-thanks">
           <span>✓</span>
-          <p className="kicker">Enquiry received</p>
+          <p className="kicker">Inquiry received</p>
           <h1>Thank you.<br /><em>The conversation has begun.</em></h1>
-          <p>Your enquiry has reached Ryravel. Maryangel reads every request and replies personally within one business day.{journeyContext ? <> We have preserved your interest in <strong>{journeyContext.name}</strong>.</> : null}{reference ? <> Your reference is <strong>{reference}</strong>.</> : null}</p>
+          <p>Your inquiry has reached Ryravel. Maryangel reads every request and replies personally within one business day.{journeyContext ? <> We have preserved your interest in <strong>{journeyContext.name}</strong>.</> : null}{reference ? <> Your reference is <strong>{reference}</strong>.</> : null}</p>
           <div className="request-thanks-next"><span>What happens now</span><ol><li>Maryangel reviews the feeling and journey details you shared.</li><li>{contactPreference === "private-call" ? "We contact you to arrange the private conversation." : "Maryangel replies with a considered next question."}</li><li>Only then do we shape destinations, pace and an initial investment direction.</li></ol></div>
           <button className="button button-red" type="button" onClick={() => { setSent(false); setReference(""); }}>Return to the form</button>
         </section>
@@ -300,7 +292,7 @@ export default function RequestPage() {
               {["How you feel", "Your journey", "Your details"].map((label, index) => <li className={step === index + 1 ? "active" : step > index + 1 ? "complete" : ""} aria-current={step === index + 1 ? "step" : undefined} key={label}><b>0{index + 1}</b><span>{label}</span></li>)}
             </ol>
           </header>
-          <button className="progressive-founder-mobile" type="button" onClick={() => founderNoteRef.current?.showModal()}><span className="progressive-founder-mobile-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="" width="1400" height="1750" /></span><span><strong>A Note From The CEO</strong><small>Maryangel Ajuzieogu · Personal reply within one business day</small></span><span aria-hidden="true">↗</span></button>
+          <button className="progressive-founder-mobile" type="button" onClick={() => founderNoteRef.current?.showModal()}><span className="progressive-founder-mobile-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width="1400" height="1750" /></span><span><strong>A Note From The CEO</strong><small>Maryangel Ajuzieogu · Personal reply within one business day</small></span><span aria-hidden="true">↗</span></button>
 
           <form className="progressive-form" id="journey-request" ref={formRef} onSubmit={submit} onChangeCapture={startForm} noValidate>
             <label className="request-honeypot" aria-hidden="true">Website<input name="website" tabIndex="-1" autoComplete="off" /></label>
@@ -322,8 +314,8 @@ export default function RequestPage() {
                   <div className="progressive-fields">
                     <label>Travel month <b>*</b><select name="month" value={travelMonth} onChange={(event) => { setTravelMonth(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select month</option>{["January","February","March","April","May","June","July","August","September","October","November","December"].map((month) => <option key={month}>{month}</option>)}</select>{fieldErrors.month ? <small role="alert">{fieldErrors.month}</small> : null}</label>
                     <label>Year <b>*</b><select name="year" value={travelYear} onChange={(event) => { setTravelYear(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select year</option>{[2026, 2027, 2028, 2029].map((year) => <option key={year}>{year}</option>)}</select>{fieldErrors.year ? <small role="alert">{fieldErrors.year}</small> : null}</label>
-                    <label>Journey length <b>*</b><select name="duration" defaultValue="" onChange={() => setFieldErrors({})}><option value="" disabled>Select duration</option><option>5–6 nights</option><option>7–9 nights</option><option>10–12 nights</option><option>More than 12 nights</option></select>{fieldErrors.duration ? <small role="alert">{fieldErrors.duration}</small> : null}</label>
-                    <label>Travelling as <b>*</b><select name="people" value={people} onChange={(event) => { setPeople(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select</option><option>1 person</option><option>2 people</option><option>3–4 people</option><option>5–8 people</option><option>9+ people</option></select>{fieldErrors.people ? <small role="alert">{fieldErrors.people}</small> : null}</label>
+                    <label>Journey length <b>*</b><select name="duration" defaultValue="" onChange={() => setFieldErrors({})}><option value="" disabled>Select duration</option><option>5 to 6 nights</option><option>7 to 9 nights</option><option>10 to 12 nights</option><option>More than 12 nights</option></select>{fieldErrors.duration ? <small role="alert">{fieldErrors.duration}</small> : null}</label>
+                    <label>Traveling as <b>*</b><select name="people" value={people} onChange={(event) => { setPeople(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select</option><option>1 person</option><option>2 people</option><option>3 to 4 people</option><option>5 to 8 people</option><option>9+ people</option></select>{fieldErrors.people ? <small role="alert">{fieldErrors.people}</small> : null}</label>
                   </div>
                   <fieldset className="progressive-budget"><legend>Investment per person <b>*</b></legend><p>This gives Maryangel a useful direction. It does not commit you to a booking.</p><div>{budgets.map((value) => <button className={budget === value ? "selected" : ""} type="button" key={value} onClick={() => { startForm(); setBudget(value); setFieldErrors({}); }} aria-pressed={budget === value}><strong>{value}</strong><small>per person</small></button>)}</div><input type="hidden" name="budget" value={budget} />{fieldErrors.budget ? <small className="progressive-field-error" role="alert">{fieldErrors.budget}</small> : null}</fieldset>
                   <label className="progressive-message">Anything else that matters<textarea name="message" rows="4" placeholder="A milestone, a pace you need, or something you want Maryangel to understand…" /></label>
@@ -341,7 +333,7 @@ export default function RequestPage() {
                     {!partnerSlug ? <label>Coach referral code (optional)<input name="partnerCode" placeholder="If a coach introduced you" autoComplete="off" /></label> : null}
                   </div>
                   <label className="newsletter-field"><input name="newsletter" type="checkbox" /><span>{NEWSLETTER_CHECKBOX_NOTICE} We will email you a confirmation link first.</span></label>
-                  <p className="progressive-policy-note">Sending an enquiry does not book a journey or require payment. Your proposal will show the final price, optional add-ons and payment dates before you decide. Standard bookings require a 50% deposit, with the balance due 30 days before departure; bookings within 45 days require full payment. <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a> · <a href="/cancellations">Cancellations</a></p>
+                  <p className="progressive-policy-note">Sending an inquiry does not book a journey or require payment. Your proposal will show the final price, optional add-ons and payment dates before you decide. Standard bookings require a 50% deposit, with the balance due 30 days before departure; bookings within 45 days require full payment. <a href="/privacy">Privacy</a> · <a href="/terms">Booking terms</a> · <a href="/cancellations">Cancellations</a></p>
                   {turnstileEnabled ? <div className="request-turnstile"><div ref={turnstileMount} /><small>Protected by Cloudflare Turnstile.</small></div> : null}
                   {fieldErrors.turnstile ? <p className="progressive-field-error" role="alert">{fieldErrors.turnstile}</p> : null}
                   {error ? <p className="request-error" role="alert">{error}</p> : null}
@@ -358,7 +350,7 @@ export default function RequestPage() {
                 <span className="kicker">Your direction so far</span>
                 <h3>{journeyContext?.name || feeling || "Your journey"}</h3>
                 <p>{journeyContext ? `${journeyContext.nights ? `${journeyContext.nights} nights · ` : ""}${journeyContext.destination}` : "Maryangel will use these answers to shape the destination, pace and experience."}</p>
-                <dl><div><dt>Feeling</dt><dd>{feeling || "Not selected"}</dd></div><div><dt>Travellers</dt><dd>{people || "Not selected"}</dd></div><div><dt>Window</dt><dd>{travelMonth && travelYear ? `${travelMonth} ${travelYear}` : "Not selected"}</dd></div>{budget ? <div><dt>Investment</dt><dd>{budget}</dd></div> : null}</dl>
+                <dl><div><dt>Feeling</dt><dd>{feeling || "Not selected"}</dd></div><div><dt>Travelers</dt><dd>{people || "Not selected"}</dd></div><div><dt>Window</dt><dd>{travelMonth && travelYear ? `${travelMonth} ${travelYear}` : "Not selected"}</dd></div>{budget ? <div><dt>Investment</dt><dd>{budget}</dd></div> : null}</dl>
                 {journeyContext?.slug ? <a href={`/journeys/${journeyContext.slug}`}>Review selected journey ↗</a> : null}
                 <div className="progressive-founder-note">
                   <figure className="progressive-founder-portrait"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu, Ryravel founder and journey curator" width="1400" height="1750" /></figure>
@@ -373,7 +365,7 @@ export default function RequestPage() {
           <dialog className="progressive-founder-dialog" ref={founderNoteRef} aria-labelledby="founder-note-title" aria-describedby="founder-note-body">
             <button className="progressive-founder-close" type="button" onClick={() => founderNoteRef.current?.close()} aria-label="Close CEO note">×</button>
             <div className="progressive-founder-dialog-layout">
-              <figure className="progressive-founder-dialog-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="" width="1400" height="1750" /></figure>
+              <figure className="progressive-founder-dialog-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width="1400" height="1750" /></figure>
               <div className="progressive-founder-dialog-copy"><span className="kicker">A Note From The CEO</span>
                 <h2 id="founder-note-title">The conversation begins with you.</h2>
                 <div id="founder-note-body"><p>Hi, I’m Maryangel. I founded Ryravel, and I still read every journey request that comes through this page myself.</p><p>When you tell me you’re exhausted and haven’t stopped in two years, I don’t see a form field. I see the beginning of a real conversation.</p><p>The brief is everything. An itinerary can be assembled from preferences. A journey worth taking starts with understanding where you are now and how you hope to feel when you come home.</p><p>Tell me where you are. You may receive an automatic confirmation that your request arrived; the considered reply comes from me within one business day, with real thoughts, not a brochure.</p></div>

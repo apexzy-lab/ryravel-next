@@ -57,11 +57,11 @@ export default function BurnoutRecoveryArticle() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPassageSchema(schema)).replace(/</g, "\\u003c") }} />
     <div className={frame.header}>
       <Link className={frame.logo} href="/passage" aria-label="Passage, a Ryravel publication home">Passage <span>A Ryravel Publication</span></Link>
-      <nav className={frame.nav} aria-label="Passage sections"><Link href="/passage">Latest</Link><Link href="/passage#issue-01">Issue 01</Link><Link href="/passage#about-passage">About</Link></nav>
+      <nav className={frame.nav} aria-label="Passage sections"><Link href="/passage">Latest</Link><Link href="/passage#issue-01">Issue</Link><Link href="/passage#about-passage">About</Link></nav>
     </div>
     <main>
       <header className={styles.articleHeader}>
-        <span className={frame.eyebrow}>The Restoration · Essay 04</span>
+        <span className={frame.eyebrow}>The Restoration · Essay</span>
         <h1>How Long Does Burnout Recovery Actually <em>Take?</em></h1>
         <p className={styles.dek}>Why a week away fades, and what a real return looks like.</p>
         <p className={styles.meta}>By <Link href="/about">Maryangel Ajuzieogu</Link><span>·</span><time dateTime="2026-11-04">November 4, 2026</time><span>·</span>6 min read</p>
@@ -94,14 +94,14 @@ export default function BurnoutRecoveryArticle() {
 
         <h2>So how long does a full recovery <em>take?</em></h2>
         <p>One longer view comes from Sweden. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3338076/" target="_blank" rel="noopener noreferrer">Kristina Glise and colleagues enrolled 232 patients</a> receiving specialist treatment for stress-related exhaustion and followed them for 18 months. About one third of those assessed still had high burnout scores at the final follow-up.</p>
-        <div className={local.pullStat}><strong>⅓</strong><span>of this specialist-clinic group still had high burnout scores at 18 months</span></div>
+        <div className={local.pullStat}><strong>⅓</strong><span>of this specialist-clinic cohort still had high burnout scores at 18 months</span></div>
         <p>Those who had experienced symptoms longer before seeking care were more likely to have a prolonged course. Age and sex were not predictors in this study.</p>
         <p>Hold that finding lightly. These were patients referred to a specialist clinic, not a representative sample of everyone who says they feel burned out. The result does not mean one third of all burnout lasts 18 months.</p>
         <p>You may find tidy ranges online, such as three to six months for moderate burnout. We will not offer a universal number from these studies.</p>
 
         <h2>What shapes the <em>length?</em></h2>
         <p>Two things deserve attention. The first is how long symptoms have already persisted. In the Swedish clinic study, longer duration before care was associated with slower recovery. If you are still pushing through, consider seeking help now rather than waiting for another deadline.</p>
-        <p>The second is whether the work changes. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4911781/" target="_blank" rel="noopener noreferrer">Maslach and Leiter&apos;s areas-of-worklife model</a>, mismatch between a person and the job can involve workload, control, reward, community, fairness or values. Return to the same demands without support or change, and the strain may still be there. That is an interpretation of the model, not a trial result for any one traveller.</p>
+        <p>The second is whether the work changes. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4911781/" target="_blank" rel="noopener noreferrer">Maslach and Leiter&apos;s areas-of-worklife model</a>, mismatch between a person and the job can involve workload, control, reward, community, fairness or values. Return to the same demands without support or change, and the strain may still be there. That is an interpretation of the model, not a trial result for any one traveler.</p>
 
         <h2>How do you plan the <em>return?</em></h2>
         <p>Think of this as four questions to take into a conversation with your clinician, employer or support network, not a treatment plan.</p>
@@ -125,8 +125,8 @@ export default function BurnoutRecoveryArticle() {
         <div className={styles.sources}><h2>Sources &amp; further reading</h2><ul>{sources.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></div>
       </article>
 
-      <aside className={styles.authorBox} aria-label="About the author"><Image src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width={106} height={106} /><div><h2>Maryangel Ajuzieogu</h2><p className={styles.authorRole}>Founder, Ryravel</p><p>Maryangel designs journeys around each traveller&apos;s brief and writes about the emotional territory of travel.</p></div></aside>
-      <section className={styles.related} aria-labelledby="related-title"><span className={frame.eyebrow}>More from Passage</span><h2 id="related-title">Keep reading</h2><div className={local.relatedLinks}><Link href="/passage/why-your-last-vacation-did-not-help-you-feel-rested"><span>Recovery · Essay 02</span><strong>Why Your Last Vacation Did Not Help You Feel Rested</strong><small>Read the essay →</small></Link><Link href="/passage/how-to-choose-a-transformational-travel-service-in-2027"><span>Choosing Well · Essay 03</span><strong>How to Choose a Transformational Travel Service</strong><small>Read the essay →</small></Link></div><Link className={styles.backLink} href="/passage">Explore Passage <span aria-hidden="true">→</span></Link></section>
+      <aside className={styles.authorBox} aria-label="About the author"><Image src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width={106} height={106} /><div><h2>Maryangel Ajuzieogu</h2><p className={styles.authorRole}>Founder, Ryravel</p><p>Maryangel designs journeys around each traveler&apos;s brief and writes about the emotional territory of travel.</p></div></aside>
+      <section className={styles.related} aria-labelledby="related-title"><span className={frame.eyebrow}>More from Passage</span><h2 id="related-title">Keep reading</h2><div className={local.relatedLinks}><Link href="/passage/why-your-last-vacation-did-not-help-you-feel-rested"><span>Recovery · Essay</span><strong>Why Your Last Vacation Did Not Help You Feel Rested</strong><small>Read the essay →</small></Link><Link href="/passage/how-to-choose-a-transformational-travel-service-in-2027"><span>Choosing Well · Essay</span><strong>How to Choose a Transformational Travel Service</strong><small>Read the essay →</small></Link></div><Link className={styles.backLink} href="/passage">Explore Passage <span aria-hidden="true">→</span></Link></section>
     </main>
   </div>;
 }

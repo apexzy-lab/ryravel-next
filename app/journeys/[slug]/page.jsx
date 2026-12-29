@@ -36,11 +36,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const featured = {
-    ex6: ["The Full Tanzania Restoration · 11 Nights", "Exhausted, The Restoration, an eleven-night journey through Zanzibar, the Serengeti and Ngorongoro.", "/journeys/ex6/exhausted-ngorongoro-sunset.webp"],
-    ex9: ["Exhausted, The Restoration · 6 Nights", "Six nights in Zanzibar designed around pure decompression, stillness and a gentler return.", "/journeys/ex9/exhausted-zanzibar-coast.webp"],
-    rn9: ["Exhausted, The Restoration · 9 Nights", "Nine nights through Zanzibar and the Serengeti, designed around deep rest, wilderness and a quieter return.", "/journeys/rn9/exhausted-serengeti-camp.webp"],
+    "the-reset": ["The Reset · Five nights in Zanzibar · Ryravel", "Five nights. One island. No syllabus for rest.", "/journeys/the-reset/zanzibar-beach.jpg"],
+    "the-complete-restoration": ["The Complete Restoration · Zanzibar, Serengeti and Ngorongoro · Ryravel", "I arrived heavy with everything my life had asked of me. Eleven nights later, I understood what it means to put something down.", "/journeys/ex6/exhausted-ngorongoro-sunset.webp"],
+    "pure-decompression": ["Pure Decompression · Private Zanzibar Journey · Ryravel", "Six nights. One island. Nothing asked of me except to stop.", "/journeys/ex9/exhausted-zanzibar-coast.webp"],
+    "beach-then-wilderness": ["Beach, Then Wilderness · Zanzibar and the Serengeti · Ryravel", "Beach, then wilderness.", "/journeys/rn9/exhausted-serengeti-camp.webp"],
+    "calving-season": ["The Calving Season · Private Serengeti Safari · Ryravel"],
+    "calving-isolation": ["Calving Maximum Isolation · Private Serengeti Safari · Ryravel"],
+    "full-calving-arc": ["The Full Calving Arc · Private Serengeti Safari · Ryravel"],
   }[slug];
-  if (featured) return buildMetadata({ title: featured[0], description: featured[1], path: `/journeys/${slug}`, image: featured[2] });
+  if (featured) {
+    const journey = journeyFor(slug);
+    return buildMetadata({ title: featured[0], description: featured[1] || journey?.tagline, path: `/journeys/${slug}`, image: featured[2] || journey?.image });
+  }
   const item = journeyFor(slug) || arcFor(slug);
   if (!item) return { robots: { index: false, follow: false } };
   return buildMetadata({
@@ -60,7 +67,7 @@ function ArcPage({ arc }) {
       <section className={`arc-hero arc-${arc.id} ${heroImage ? "has-hero-image" : ""}`}>
         {heroImage && <img className="arc-hero-image" src={heroImage} alt="A quiet boat beneath sunlit forest reflected in still water" width="1080" height="1350" fetchPriority="high" />}
         {heroImage && <i className="arc-hero-image-overlay" aria-hidden="true" />}
-        <div><Link href="/journeys">← All journeys</Link><span className="kicker">Emotional arc · {arc.label}</span><h1>{arc.title}</h1><em>{arc.subtitle}</em><p>{arc.intro}</p></div>
+        <div><Link href="/journeys">← All journeys</Link><span className="kicker">{arc.id === "stillness" ? "The Stillness Collection · Deep Presence & Wilderness Solitude" : `Emotional arc · ${arc.label}`}</span><h1>{arc.title}</h1><em>{arc.subtitle}</em><p>{arc.intro}</p></div>
       </section>
       <section className="arc-story paper-section"><p className="lead">{arc.story}</p><span className="kicker">How the arc works</span><div className="principle-grid">{arc.principles.map(([title, copy], index) => <article key={title}><span>0{index + 1},</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
       <section className="arc-journeys paper-section"><div className="section-heading"><div><span className="kicker">Explore the journey</span><h2>{cards.length} {cards.length === 1 ? "journey" : "journeys"}.{" "}<em>One feeling.</em></h2></div></div><div className="journey-cards">{cards.map((journey) => <JourneyCard journey={journey} key={journey.slug} />)}</div></section>
@@ -182,7 +189,7 @@ export default async function JourneyRoute({ params }) {
   const { slug } = await params;
   const journey = journeyFor(slug);
   if (journey) {
-    const content = slug === "ex6" ? <ExhaustedRestoration /> : slug === "ex9" ? <ExhaustedRestorationSix /> : slug === "rn9" ? <ExhaustedRestorationNine /> : slug === "the-reset" ? <ResetJourney journey={journey} /> : slug === "kimbilio" ? <KimbilioJourney journey={journey} /> : slug === "kimya" ? <KimyaJourney journey={journey} /> : slug === "kupona" ? <KuponaJourney journey={journey} /> : slug === "runyararo" ? <RunyararoJourney journey={journey} /> : slug === "utalala" ? <UtalalaJourney journey={journey} /> : slug === "calving-season" ? <CalvingSeasonJourney journey={journey} /> : slug === "calving-isolation" ? <CalvingIsolationJourney journey={journey} /> : slug === "full-calving-arc" ? <FullCalvingArcJourney journey={journey} /> : <JourneyPage journey={journey} />;
+    const content = slug === "the-complete-restoration" ? <ExhaustedRestoration /> : slug === "pure-decompression" ? <ExhaustedRestorationSix /> : slug === "beach-then-wilderness" ? <ExhaustedRestorationNine /> : slug === "the-reset" ? <ResetJourney journey={journey} /> : slug === "kimbilio" ? <KimbilioJourney journey={journey} /> : slug === "kimya" ? <KimyaJourney journey={journey} /> : slug === "kupona" ? <KuponaJourney journey={journey} /> : slug === "runyararo" ? <RunyararoJourney journey={journey} /> : slug === "utalala" ? <UtalalaJourney journey={journey} /> : slug === "calving-season" ? <CalvingSeasonJourney journey={journey} /> : slug === "calving-isolation" ? <CalvingIsolationJourney journey={journey} /> : slug === "full-calving-arc" ? <FullCalvingArcJourney journey={journey} /> : <JourneyPage journey={journey} />;
     return <StructuredJourney journey={journey}>{content}</StructuredJourney>;
   }
   const arc = arcFor(slug);

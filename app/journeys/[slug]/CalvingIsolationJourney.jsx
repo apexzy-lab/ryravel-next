@@ -1,7 +1,8 @@
 import Link from "next/link";
 import styles from "./KimbilioJourney.module.css";
 import JourneyTrustLayer, { JourneyPricingNote } from "../../components/JourneyTrustLayer";
-import { JourneyAvailability, JourneyFaqs } from "./JourneyPlanning";
+import { JourneyAvailability, JourneyFaqs, JourneyReturn, JourneyPolicyLinks, HomecomingAlternatives, JourneyInclusions } from "./JourneyPlanning";
+import JourneyPhaseOverview from "./JourneyPhaseOverview";
 
 const days = [
   {
@@ -50,25 +51,27 @@ export default function CalvingIsolationJourney({ journey }) {
     <section className={styles.hero}>
       <img src={journey.image} alt={journey.imageAlt} width="1920" height="1280" fetchPriority="high" />
       <div className={styles.heroShade} aria-hidden="true" />
-      <div className={styles.heroTop}><Link href="/journeys/disconnected">← Disconnected · The Return</Link><span>Spiritual homecoming</span></div>
+      <div className={styles.heroTop}><Link href="/journeys/disconnected">← Disconnected · The Homecoming</Link><span>Spiritual homecoming</span></div>
       <div className={styles.heroBody}><p className={styles.eyebrow}>Calving Maximum Isolation · January to March</p><h1>Calving Maximum Isolation</h1><p className={styles.meaning}>Southern Serengeti · Fly Camp · Ndutu Mobile · Ngorongoro</p><h2>Nowhere left to get ahead to.</h2></div>
-      <dl className={styles.facts}><div><dt>Duration</dt><dd>7 Nights, 8 Days</dd></div><div><dt>Season</dt><dd>January–March · Calving Plains</dd></div><div><dt>From</dt><dd>$11,814 / person</dd></div></dl>
+      <dl className={styles.facts}><div><dt>Duration</dt><dd>7 Nights, 8 Days</dd></div><div><dt>Season</dt><dd>January to March · Calving Plains</dd></div><div><dt>From</dt><dd>$11,814 / person</dd></div><div><dt>Arc</dt><dd>Disconnected · The Homecoming</dd></div></dl>
     </section>
 
     <section className={styles.opening}><div className={styles.openingMain}><span className={styles.sectionLabel}>Why this journey</span><h2>From planning every moment<br />to being in one.</h2><div className={styles.openingCopy}><p>I plan. That's the honest version of it. I've booked things two years out, rehearsed conversations before they happen, read the reviews of the reviews. Somewhere in all that preparation I stopped being anywhere I actually was.</p></div></div><aside className={styles.openingAside}><span>In one sentence</span><p>Seven nights to stop living a few steps ahead.</p></aside></section>
 
-    <section className={styles.fit}><div><span className={styles.sectionLabel}>Who this is for</span><h2>Always prepared.<br />Rarely present.</h2></div><div><p>For the traveller who has researched every detail, but wants to know what happens when a carefully held journey leaves room for the day to be discovered.</p><ul><li>You can spend two nights in a genuinely stripped-back fly camp before returning to comfort.</li><li>You want to encounter the calving plains without promising yourself any particular sighting.</li><li>You want an intentional return through Ngorongoro, not an abrupt flight home.</li></ul><Link href={requestHref}>Ask a curator about Calving Maximum Isolation →</Link></div></section>
+    <section className={styles.fit}><div><span className={styles.sectionLabel}>Who this is for</span><h2>Always prepared.<br />Rarely present.</h2></div><div><p>For the traveler who has researched every detail, but wants to know what happens when a carefully held journey leaves room for the day to be discovered.</p><ul><li>You can spend two nights in a genuinely stripped-back fly camp before returning to comfort.</li><li>You want to encounter the calving plains without promising yourself any particular sighting.</li><li>You want an intentional return through Ngorongoro, not an abrupt flight home.</li></ul></div></section>
 
+    <JourneyPhaseOverview phases={["Land & Strip Back","The Fly Camp","Recovery","Close & Carry"]} />
+    <details className="journey-day-details"><summary>Read the journey day by day</summary>
     <section className={styles.itinerary} aria-labelledby="calving-isolation-itinerary">
-      <header><span className={styles.sectionLabel}>The journey · Phase One · Land &amp; Strip Back</span><h2 id="calving-isolation-itinerary">Eight days of<br /><em>being where you are.</em></h2><p>Nights 1–2 · Southern Serengeti</p></header>
+      <header><span className={styles.sectionLabel}>The journey · Phase One · Land &amp; Strip Back</span><h2 id="calving-isolation-itinerary">Eight days of<br /><em>being where you are.</em></h2><p>Nights 1 to 2 · Southern Serengeti</p></header>
       {days.slice(0, 2).map((day) => <Day day={day} key={day.number} />)}
 
-      <section className={styles.signature}><span>Phase Two · Nights 3–4 · Ndutu, Off the Grid</span><h2>The Fly Camp.</h2><p>No permanent structure visible from the tent. No generator after nine. No Wi-Fi at any point. Lake Ndutu in view, the calving herds around the camp. At night you hear the calves, the predators, and nothing else.</p></section>
+      <section className={styles.signature}><span>Phase Two · Nights 3 to 4 · Ndutu, Off the Grid</span><h2>The Fly Camp.</h2><p>No permanent structure visible from the tent. No generator after nine. No Wi-Fi at any point. Lake Ndutu in view, the calving herds around the camp. At night you hear the calves, the predators, and nothing else.</p></section>
       {days.slice(2, 4).map((day) => <Day day={day} key={day.number} />)}
 
-      <figure className={styles.landscape}><img src="/journeys/calving-isolation/guided-nature-walk.webp" alt="A traveller examining a dried seed head during a guided nature walk" width="1920" height="1280" loading="lazy" /><figcaption>Attention returns to the small things on a guided walk.</figcaption></figure>
+      <figure className={styles.landscape}><img src="/journeys/calving-isolation/guided-nature-walk.webp" alt="A traveler examining a dried seed head during a guided nature walk" width="1920" height="1280" loading="lazy" /><figcaption>Attention returns to the small things on a guided walk.</figcaption></figure>
 
-      <section className={styles.signature}><span>Phase Three · Nights 5–6 · Ndutu Mobile Luxury Camp</span><h2>Recovery.</h2><p>After two nights at the fly camp, the mobile camp receives you back into real comfort, a bed, a proper shower, a cold drink. Same ecosystem, entirely different register.</p></section>
+      <section className={styles.signature}><span>Phase Three · Nights 5 to 6 · Ndutu Mobile Luxury Camp</span><h2>Recovery.</h2><p>After two nights at the fly camp, the mobile camp receives you back into real comfort, a bed, a proper shower, a cold drink. Same ecosystem, entirely different register.</p></section>
       {days.slice(4, 6).map((day) => <Day day={day} key={day.number} />)}
 
       <blockquote className={styles.pullQuote}>“The calving season is entirely indifferent to your disconnection. Life arrives on a scale no plan of yours could have accounted for.”</blockquote>
@@ -76,14 +79,19 @@ export default function CalvingIsolationJourney({ journey }) {
       <section className={styles.signature}><span>Phase Four · Night 7 · Day 8 departure</span><h2>Close &amp; Carry.</h2><p>Ngorongoro Crater gives the journey one final landscape before the return.</p></section>
       {days.slice(6).map((day) => <Day day={day} key={day.number} />)}
     </section>
+    </details>
 
-    <section className={styles.season}><div><span className={styles.sectionLabel}>The calving window</span><h2>January through March.</h2><p>February is the peak calving period in this journey design. Wildlife movement, available camps and departure pricing are confirmed for your dates; no particular sighting can be promised.</p></div><div className={styles.months} aria-label="Calving Maximum Isolation travel window">{["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((month, index) => <span className={index < 3 ? styles.openMonth : ""} key={month}>{month}</span>)}<p className={styles.monthLegend}><b>Open</b> January, February and March<br />March departures from $11,814 per person</p></div></section>
+    <section className={styles.season}><div><span className={styles.sectionLabel}>The calving window</span><h2>January through March.</h2><p>February is the peak calving period in this journey design. Wildlife movement is planned around the calving window; available camps and departure pricing are confirmed for your dates; no particular sighting can be promised.</p></div><div className={styles.months} aria-label="Calving Maximum Isolation travel window">{["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((month, index) => <span className={index < 3 ? styles.openMonth : ""} key={month}>{month}</span>)}<p className={styles.monthLegend}><b>Open</b> January, February and March<br />March departures from $11,814 per person</p></div></section>
     <JourneyAvailability journey={journey} title="When would you step off the grid?" copy="Tell us your preferred dates and party. We will confirm fly-camp and mobile-camp arrangements, internal flights and the exact investment personally." openMonths={journey.availableMonths} closedNote="This calving-season edition is available January through March only." />
-<section className={styles.investment}><div><span className={styles.sectionLabel}>Investment</span><h2>Seven nights.<br /><em>Fly camp. Calving plains.</em><br />Inclusions, clearly stated.</h2></div><div className={styles.price}><small>From · March departures</small><strong>$11,814</strong><span>/ person</span><JourneyPricingNote /><p>International flights not included. Available January through March only. All internal flights, fly camp and mobile camp accommodation, full-day crater descent, the Maasai enkiama visit, Signature Rituals, and Ryravel host support are included. February is peak calving. Exact arrangements and January–March pricing are confirmed in your personal proposal.</p><div className={styles.priceActions}><Link href={requestHref}>Begin the conversation →</Link><Link className={styles.secondaryAction} href={callHref}>Request a private call</Link></div><small className={styles.reassurance}>A curator responds personally within one business day. Nothing is booked until you are ready.</small></div></section>
+<section className={styles.investment}><div><span className={styles.sectionLabel}>Investment</span><h2>Seven nights.<br /><em>Fly camp. Calving plains.</em><br />Inclusions, clearly stated.</h2></div><div className={styles.price}><small>From · March departures</small><strong>$11,814</strong><span>/ person</span><JourneyPricingNote /><p>Available January through March only. February is peak calving. Exact arrangements and January to March pricing are confirmed in your personal proposal.</p><div className={styles.priceActions}><Link className={styles.secondaryAction} href={callHref}>Request a private call</Link></div><small className={styles.reassurance}>A curator responds personally within one business day. Nothing is booked until you are ready.</small></div></section>
     <JourneyTrustLayer />
+    <JourneyInclusions included="All internal flights, fly camp and mobile camp accommodation, full-day crater descent, the Maasai family visit, Signature Rituals, and Ryravel host support are included." excluded="International flights not included." />
+    <JourneyReturn />
 
     <JourneyFaqs journey={journey} />
-    <section className={styles.nextSteps}><div><span className={styles.sectionLabel}>What happens next</span><h2>A private conversation.<br />Then a more deliberate way in.</h2></div><ol><li><span>01</span><div><h3>Tell us what drew you here</h3><p>Share your dates, party and whether the fly-camp phase feels right.</p></div></li><li><span>02</span><div><h3>Speak with your curator</h3><p>We explain the facilities, safety arrangements and exact departure options.</p></div></li><li><span>03</span><div><h3>Receive your journey direction</h3><p>One considered proposal, with no booking until you are ready.</p></div></li></ol><Link href={requestHref}>Plan Calving Maximum Isolation privately →</Link></section>
-    <section className={styles.closing}><div className={styles.backLinks}><Link href="/journeys">← Back to all journeys</Link><Link href="/journeys/disconnected">Disconnected · The Return</Link></div><blockquote>“I have spent my life a few steps ahead of wherever I actually was.<br />Standing in the middle of the herd, there was nowhere left to get ahead to.”</blockquote><p>Ryravel · Calving Maximum Isolation</p></section>
+    <section className={styles.nextSteps}><div><span className={styles.sectionLabel}>What happens next</span><h2>A private conversation.<br />Then a more deliberate way in.</h2></div><ol><li><span>01</span><div><h3>Tell us what drew you here</h3><p>Share your dates, party and whether the fly-camp phase feels right.</p></div></li><li><span>02</span><div><h3>Speak with your curator</h3><p>We explain the facilities, safety arrangements and exact departure options.</p></div></li><li><span>03</span><div><h3>Receive your journey direction</h3><p>One considered proposal, with no booking until you are ready.</p></div></li></ol></section>
+    <HomecomingAlternatives currentSlug={journey.slug} />
+    <JourneyPolicyLinks />
+    <section className={styles.closing}><div className={styles.backLinks}><Link href="/journeys">← Back to all journeys</Link><Link href="/journeys/disconnected">Disconnected · The Homecoming</Link></div><blockquote>“I have spent my life a few steps ahead of wherever I actually was.<br />Standing in the middle of the herd, there was nowhere left to get ahead to.”</blockquote><p>Ryravel · Calving Maximum Isolation</p></section>
   </main>;
 }

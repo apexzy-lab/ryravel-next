@@ -37,9 +37,9 @@ const serviceChoices = [
 ];
 
 const questions = [
-  ["How much does a transformational trip cost in 2027?", "There is no single market price for transformational travel. Programmes range from donation-based retreats to private, guided journeys. Compare what is included, the people responsible, the cancellation terms and the support after you return. Ryravel journeys start at $5,000 USD."],
+  ["How much does a transformational trip cost in 2027?", "There is no single market price for transformational travel. Programs range from donation-based retreats to private, guided journeys. Compare what is included, the people responsible, the cancellation terms and the support after you return. Ryravel journeys start at $5,000 USD."],
   ["How long does the change last?", "No provider can promise a duration. Vacation studies disagree about how quickly average wellbeing gains fade, while retreat studies often have short follow-up. Ask what support is available in the weeks after the trip."],
-  ["Are psychedelic retreats safe?", "Safety practices vary. A 2026 study of 49 advertised organisations found substantial variation in screening and professional involvement. Speak to a qualified clinician and check local law before considering one; do not stop prescribed medication on a retreat's instruction alone."],
+  ["Are psychedelic retreats safe?", "Safety practices vary. A 2026 study of 49 advertised organizations found substantial variation in screening and professional involvement. Speak to a qualified clinician and check local law before considering one; do not stop prescribed medication on a retreat's instruction alone."],
   ["What protection do I have if the company fails?", "That depends on the seller, what was booked, where the contract is made and the applicable law. Ask the provider to identify the contracting company, any insolvency protection, the payment method and the refund process in writing before paying."],
 ];
 
@@ -70,11 +70,11 @@ export default function ChooseServiceArticle() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPassageSchema(schema)).replace(/</g, "\\u003c") }} />
     <div className={frame.header}>
       <Link className={frame.logo} href="/passage" aria-label="Passage, a Ryravel publication home">Passage <span>A Ryravel Publication</span></Link>
-      <nav className={frame.nav} aria-label="Passage sections"><Link href="/passage">Latest</Link><Link href="/passage#issue-01">Issue 01</Link><Link href="/passage#about-passage">About</Link></nav>
+      <nav className={frame.nav} aria-label="Passage sections"><Link href="/passage">Latest</Link><Link href="/passage#issue-01">Issue</Link><Link href="/passage#about-passage">About</Link></nav>
     </div>
     <main>
       <header className={styles.articleHeader}>
-        <span className={frame.eyebrow}>Passage · Essay 03</span>
+        <span className={frame.eyebrow}>Passage · Essay</span>
         <h1>How Do I Choose a Transformational Travel Service in <em>2027?</em></h1>
         <p className={styles.dek}>The trip is only the door. The change lives in the second month.</p>
         <p className={styles.meta}>By <Link href="/about">Maryangel Ajuzieogu</Link><span>·</span><time dateTime="2026-11-03">November 3, 2026</time><span>·</span>10 min read</p>
@@ -93,7 +93,7 @@ export default function ChooseServiceArticle() {
 
         <h2>What does transformational travel mean in <em>2027?</em></h2>
         <p>The <a href="https://www.transformational.travel/guiding-practices" target="_blank" rel="noopener noreferrer">Transformational Travel Council</a> defines it as &ldquo;Intentionally traveling to stretch, learn, and grow into new ways of being and engaging with the world.&rdquo; Look at what the sentence leaves out. There is no destination in it, no thread count, no price.</p>
-        <p>The council&apos;s framework puts the traveller&apos;s intention and reflection at the centre. A service cannot hand you transformation. It can only help create the conditions for it.</p>
+        <p>The council&apos;s framework puts the traveler&apos;s intention and reflection at the center. A service cannot hand you transformation. It can only help create the conditions for it.</p>
         <p>The money around the wider idea is real. The <a href="https://globalwellnessinstitute.org/industry-research/2025-global-wellness-economy-monitor/" target="_blank" rel="noopener noreferrer">Global Wellness Institute</a> measured wellness tourism at $893.9 billion in 2024 and projected $1.38 trillion by 2029. Those are wellness-tourism figures, not a separate measurement of transformational travel.</p>
 
         <h2>Why does the change fade after you get <em>home?</em></h2>
@@ -106,13 +106,13 @@ export default function ChooseServiceArticle() {
         <div className={local.warning}><p><strong>If you hope travel will treat depression, persistent grief, trauma or addiction,</strong> see a licensed professional before you book. Travel can sit beside care. It should not replace it.</p></div>
 
         <h2>What do the best services do that the others do <em>not?</em></h2>
-        <p>In a <a href="https://www.sciencedirect.com/science/article/abs/pii/S1447677021000449" target="_blank" rel="noopener noreferrer">review of 125 studies</a>, Teoh, Wang and Kwek describe transformative tourism as co-created by the experience, the traveller and other people involved. A guide&apos;s skill matters alongside the place.</p>
+        <p>In a <a href="https://www.sciencedirect.com/science/article/abs/pii/S1447677021000449" target="_blank" rel="noopener noreferrer">review of 125 studies</a>, Teoh, Wang and Kwek describe transformative tourism as co-created by the experience, the traveler and other people involved. A guide&apos;s skill matters alongside the place.</p>
         <p>The outcome evidence is encouraging but limited. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5761096/" target="_blank" rel="noopener noreferrer">review of 23 residential-retreat studies</a> found reported benefits, but many studies were small or had little follow-up. None reported adverse effects, which means harms were not measured in that review, not that they cannot happen.</p>
         <p>Read across that and a pattern to ask about appears: preparation before departure, challenge that does not overwhelm, a capable person to guide reflection, and a plan for what happens after you land. These are questions for a provider, not a proven formula for change.</p>
         <p>We should say the awkward part. Ryravel sells journeys, so weigh our view accordingly. The evidence cited here does not prove that one itinerary design beats every other. Our own view is that ease can become an obstacle when a schedule is so smooth that nothing asks anything of you.</p>
 
         <h2>What should you check before you <em>pay?</em></h2>
-        <p><strong>Safety.</strong> A <a href="https://pubmed.ncbi.nlm.nih.gov/41499117/" target="_blank" rel="noopener noreferrer">2026 study of 49 organisations</a> advertising psychedelic retreats found substantial variation in screening and professional involvement. Most required or recommended stopping some medication, a step that should never be taken without advice from the prescribing clinician. An <a href="https://www.iceers.org/en/articles/reports/examining-deaths-misattributed-ayahuasca/" target="_blank" rel="noopener noreferrer">ICEERS review of media-reported deaths</a> also illustrates why reported cases must not be mistaken for a measured risk rate. Ask who is qualified to respond in an emergency and how far help is.</p>
+        <p><strong>Safety.</strong> A <a href="https://pubmed.ncbi.nlm.nih.gov/41499117/" target="_blank" rel="noopener noreferrer">2026 study of 49 organizations</a> advertising psychedelic retreats found substantial variation in screening and professional involvement. Most required or recommended stopping some medication, a step that should never be taken without advice from the prescribing clinician. An <a href="https://www.iceers.org/en/articles/reports/examining-deaths-misattributed-ayahuasca/" target="_blank" rel="noopener noreferrer">ICEERS review of media-reported deaths</a> also illustrates why reported cases must not be mistaken for a measured risk rate. Ask who is qualified to respond in an emergency and how far help is.</p>
         <p><strong>Money.</strong> The EU <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/03/30/consumer-protection-council-gives-final-sign-off-to-additional-safeguards-for-package-travel-users/" target="_blank" rel="noopener noreferrer">adopted a revised Package Travel Directive in 2026</a>, with national implementation still to follow. Protections differ by country, seller and type of booking. Ask which company holds your contract, whether insolvency protection applies, where your payment goes, and what the written refund terms say. Do not assume a bank transfer gives the same dispute rights as a card payment.</p>
         <p><strong>Claims.</strong> <a href="https://energy.ec.europa.eu/news/new-eu-rules-empower-consumers-green-transition-enter-force-2024-03-27_en" target="_blank" rel="noopener noreferrer">EU rules applying from September 2026</a> restrict vague environmental claims made to consumers. Use the same test anywhere: ask what a sustainability claim means, who checked it, and where the evidence is.</p>
 
@@ -135,8 +135,8 @@ export default function ChooseServiceArticle() {
         <div className={styles.sources}><h2>Sources &amp; further reading</h2><ul>{sources.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></div>
       </article>
 
-      <aside className={styles.authorBox} aria-label="About the author"><Image src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width={106} height={106} /><div><h2>Maryangel Ajuzieogu</h2><p className={styles.authorRole}>Founder, Ryravel</p><p>Maryangel designs journeys around each traveller&apos;s brief and writes about the emotional territory of travel.</p></div></aside>
-      <section className={styles.related} aria-labelledby="related-title"><span className={frame.eyebrow}>More from Passage</span><h2 id="related-title">Keep reading</h2><div className={local.relatedLinks}><Link href="/passage/why-your-last-vacation-did-not-help-you-feel-rested"><span>Recovery · Essay 02</span><strong>Why Your Last Vacation Did Not Help You Feel Rested</strong><small>Read the essay →</small></Link><Link href="/passage/transformational-travel-vs-wellness-retreat"><span>The Category · Essay 01</span><strong>Transformational Travel vs. a Wellness Retreat</strong><small>Read the essay →</small></Link></div><Link className={styles.backLink} href="/passage">Explore Passage <span aria-hidden="true">→</span></Link></section>
+      <aside className={styles.authorBox} aria-label="About the author"><Image src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width={106} height={106} /><div><h2>Maryangel Ajuzieogu</h2><p className={styles.authorRole}>Founder, Ryravel</p><p>Maryangel designs journeys around each traveler&apos;s brief and writes about the emotional territory of travel.</p></div></aside>
+      <section className={styles.related} aria-labelledby="related-title"><span className={frame.eyebrow}>More from Passage</span><h2 id="related-title">Keep reading</h2><div className={local.relatedLinks}><Link href="/passage/why-your-last-vacation-did-not-help-you-feel-rested"><span>Recovery · Essay</span><strong>Why Your Last Vacation Did Not Help You Feel Rested</strong><small>Read the essay →</small></Link><Link href="/passage/transformational-travel-vs-wellness-retreat"><span>The Category · Essay</span><strong>Transformational Travel vs. a Wellness Retreat</strong><small>Read the essay →</small></Link></div><Link className={styles.backLink} href="/passage">Explore Passage <span aria-hidden="true">→</span></Link></section>
     </main>
   </div>;
 }

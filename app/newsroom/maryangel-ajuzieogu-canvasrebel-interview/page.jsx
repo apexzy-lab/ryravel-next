@@ -65,10 +65,10 @@ export default function CanvasRebelFeature() {
         <h3>Building with greater clarity</h3>
         <p>Maryangel also speaks candidly about five earlier ventures that did not succeed. In the interview, she reflects on what those attempts taught her about positioning, understanding the customer and building systems that can sustain a clear promise. The same willingness to rethink an existing business shaped Ryravel&apos;s move from broad travel services toward emotion-led journeys and team restoration retreats.</p>
         <h3>Why the return belongs in the design</h3>
-        <p>Her position is deliberately measured. Travel cannot promise to fix a person, and a beautiful itinerary alone does not answer what brought them to travel. Ryravel designs conditions for rest, reflection and reconnection, then gives thought to what happens after the traveller gets home. That approach runs through its <Link href="/journeys/stillness">Stillness Collection</Link> and the wider work described on <Link href="/about">Ryravel&apos;s About page</Link>.</p>
+        <p>Her position is deliberately measured. Travel cannot promise to fix a person, and a beautiful itinerary alone does not answer what brought them to travel. Ryravel designs conditions for rest, reflection and reconnection, then gives thought to what happens after the traveler gets home. That approach runs through its <Link href="/journeys/stillness">Stillness Collection</Link> and the wider work described on <Link href="/about">Ryravel&apos;s About page</Link>.</p>
         <div className={styles.source}><span>Original interview</span><p>This is a Ryravel newsroom summary of an interview published by CanvasRebel. Read Maryangel&apos;s answers in full at the original source.</p><a href={sourceUrl} target="_blank" rel="noopener noreferrer">Meet Maryangel Chiamaka Ajuzieogu, CanvasRebel <span aria-hidden="true">↗</span></a></div>
       </article>
     </div></section>
-    <section className={styles.contact}><div><span className={styles.eyebrow}>Press &amp; interviews</span><h2>For media enquiries,<br /><em>reach our team.</em></h2></div><a href="mailto:hello@ryravel.com">hello@ryravel.com <span aria-hidden="true">↗</span></a></section>
+    <section className={styles.contact}><div><span className={styles.eyebrow}>Press &amp; interviews</span><h2>For media inquiries,<br /><em>reach our team.</em></h2></div><a href="mailto:retreats@ryravel.com">retreats@ryravel.com <span aria-hidden="true">↗</span></a></section>
   </main>;
 }

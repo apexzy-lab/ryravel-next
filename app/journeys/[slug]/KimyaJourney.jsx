@@ -53,7 +53,7 @@ export default function KimyaJourney({ journey }) {
       <section className={styles.opening}>
         <div className={styles.openingMain}>
           <span className={styles.sectionLabel}>Why Kimya</span>
-          <h2>The point is not to escape noise.<br />It is to hear yourself again.</h2>
+          <h2>The point is to hear yourself again.<br />Even when life gets loud.</h2>
           <div className={styles.openingCopy}>
             <p>My apartment has a white noise machine, a fan I never turn off, and a fridge that hums louder than it should. I didn&apos;t notice any of that until someone pointed it out. I&apos;d stopped hearing my own home a long time ago. What I hadn&apos;t stopped hearing was the ping, always the ping, from somewhere in the flat, at every hour a person could reasonably be asleep.</p>
             <p>Four nights on an island with no road in. I didn&apos;t book this because I was burned out. I booked it because I genuinely could not remember the last time a room was quiet, actually quiet, not “no one&apos;s talking” quiet, but nothing-asking-anything-of-my-ears quiet.</p>
@@ -69,7 +69,7 @@ export default function KimyaJourney({ journey }) {
 
       <section className={styles.fit} aria-labelledby="kimya-fit">
         <div><span className={styles.sectionLabel}>Is Kimya for you?</span><h2 id="kimya-fit">You do not need to fall apart<br />before you choose quiet.</h2></div>
-        <div><p>Kimya is designed for the traveller who is still functioning, still delivering, and quietly aware that every room in their life is asking for attention.</p><ul><li>You want one island, not a checklist of destinations.</li><li>You want unstructured time without having to manufacture stillness.</li><li>You want the return home protected as carefully as the journey out.</li></ul><Link href={requestHref}>Ask a curator about Kimya →</Link></div>
+        <div><p>Kimya is designed for the traveler who is still functioning, still delivering, and quietly aware that every room in their life is asking for attention.</p><ul><li>You want one island, not a checklist of destinations.</li><li>You want unstructured time without having to manufacture stillness.</li><li>You want the return home protected as carefully as the journey out.</li></ul><Link href={requestHref}>Ask a curator about Kimya →</Link></div>
       </section>
 
       <section className={styles.itinerary} aria-labelledby="kimya-itinerary">
@@ -107,14 +107,14 @@ export default function KimyaJourney({ journey }) {
 
       <section className={styles.stay}>
         <div><span className={styles.sectionLabel}>Where You Stay</span><h2>One camp, on an island with no road in.</h2><p className={styles.hotelZone}>Rubondo Island, Lake Victoria</p><h3>Rubondo Island Camp</h3><p>Full board, house drinks, all camp activities</p></div>
-        <strong>Nights 1–4</strong>
+        <strong>Nights 1 to 4</strong>
       </section>
 
       <section className={styles.season}>
         <div><span className={styles.sectionLabel}>Available Months</span><h2>June through March.</h2><p>Rubondo Island Camp closes in April and May for the long rains. June through October is cooler and drier; the quieter green months bring migratory birds, butterflies and a more tropical rhythm.</p></div>
         <div className={styles.months} aria-label="Kimya travel season">
           {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((month, index) => <span className={![3, 4].includes(index) ? styles.openMonth : ""} key={month}>{month}</span>)}
-          <p className={styles.monthLegend}><b>Open</b> June–March<br /><b>Closed</b> April–May for the long rains</p>
+          <p className={styles.monthLegend}><b>Open</b> June to March<br /><b>Closed</b> April to May for the long rains</p>
         </div>
       </section>
 
@@ -131,7 +131,7 @@ export default function KimyaJourney({ journey }) {
 
       <section className={styles.nextSteps}>
         <div><span className={styles.sectionLabel}>What happens next</span><h2>A private conversation.<br />Then a considered direction.</h2></div>
-        <ol><li><span>01</span><div><h3>Tell us where you are</h3><p>Share the dates, pace and kind of quiet you need.</p></div></li><li><span>02</span><div><h3>Speak with your curator</h3><p>We clarify what the journey must protect and what it should leave out.</p></div></li><li><span>03</span><div><h3>Receive your Kimya direction</h3><p>A considered journey shaped around you, not a catalogue itinerary.</p></div></li></ol>
+        <ol><li><span>01</span><div><h3>Tell us where you are</h3><p>Share the dates, pace and kind of quiet you need.</p></div></li><li><span>02</span><div><h3>Speak with your curator</h3><p>We clarify what the journey must protect and what it should leave out.</p></div></li><li><span>03</span><div><h3>Receive your Kimya direction</h3><p>A considered journey shaped around you, not a catalog itinerary.</p></div></li></ol>
         <Link href={requestHref}>Plan Kimya privately →</Link>
       </section>
 

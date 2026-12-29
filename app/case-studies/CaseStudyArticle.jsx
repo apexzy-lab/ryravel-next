@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { caseStudyDisclaimer } from "./disclaimer";
 
 export default function CaseStudyArticle({ study, articleJsonLd, breadcrumbJsonLd }) {
   return (
@@ -18,7 +19,7 @@ export default function CaseStudyArticle({ study, articleJsonLd, breadcrumbJsonL
         </header>
 
         <section className="cs-story-facts" aria-label="Journey summary">
-          <div><span>Traveller</span><strong>{study.traveller}</strong></div>
+          <div><span>Traveler</span><strong>{study.traveller}</strong></div>
           <div><span>Journey design</span><strong>{study.arc}</strong></div>
           <div><span>Place and time</span><strong>{study.destination} · {study.dates}</strong></div>
           <div><span>What returned</span><strong>{study.returnLabel}</strong></div>
@@ -49,7 +50,7 @@ export default function CaseStudyArticle({ study, articleJsonLd, breadcrumbJsonL
               <small>{study.quoteBy}</small>
             </section>
 
-            {study.privacy ? <footer className="cs-privacy-note"><p>{study.privacy}</p></footer> : null}
+            <footer className="cs-privacy-note"><p>{caseStudyDisclaimer}</p>{study.privacy ? <p>{study.privacy}</p> : null}</footer>
           </div>
         </div>
       </article>

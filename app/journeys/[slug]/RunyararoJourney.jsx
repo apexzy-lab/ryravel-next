@@ -74,7 +74,7 @@ export default function RunyararoJourney({ journey }) {
 
       <section className={styles.fit} aria-labelledby="runyararo-fit">
         <div><span className={styles.sectionLabel}>Is Runyararo for you?</span><h2 id="runyararo-fit">Nothing looks broken.<br />Nothing inside feels quiet.</h2></div>
-        <div><p>Runyararo is designed for the traveller who is still delivering, still composed and unable to stop mentally rehearsing what ordinary life has already finished asking of them.</p><ul><li>You want one intimate camp rather than a moving itinerary.</li><li>You want silence without having to perform relaxation.</li><li>You want the re-entry home protected as carefully as the way into Hwange.</li></ul><Link href={requestHref}>Ask a curator about Runyararo →</Link></div>
+        <div><p>Runyararo is designed for the traveler who is still delivering, still composed and unable to stop mentally rehearsing what ordinary life has already finished asking of them.</p><ul><li>You want one intimate camp rather than a moving itinerary.</li><li>You want silence without having to perform relaxation.</li><li>You want the re-entry home protected as carefully as the way into Hwange.</li></ul><Link href={requestHref}>Ask a curator about Runyararo →</Link></div>
       </section>
 
       <section className={styles.itinerary} aria-labelledby="runyararo-itinerary">
@@ -101,7 +101,7 @@ export default function RunyararoJourney({ journey }) {
 
       <section className={styles.stay}>
         <div><span className={styles.sectionLabel}>Where You Stay</span><h2>Seven tents. Not enough people here to make noise even if they tried.</h2><p className={styles.hotelZone}>Hwange National Park</p><h3>Somalisa Camp</h3><p>Canvas tents under acacia trees · private-concession floodplain</p></div>
-        <strong>Nights 1–4</strong>
+        <strong>Nights 1 to 4</strong>
       </section>
 
       <section className={styles.return}>
@@ -117,7 +117,7 @@ export default function RunyararoJourney({ journey }) {
         </div>
       </section>
 
-      <JourneyAvailability journey={journey} title="When would you let the noise end?" copy="Choose a preferred date and who will travel. We will confirm Somalisa space, the Hwange transfer sequence and the exact departure investment, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This quiet-season edition is intentionally held within January–March." />
+      <JourneyAvailability journey={journey} title="When would you let the noise end?" copy="Choose a preferred date and who will travel. We will confirm Somalisa space, the Hwange transfer sequence and the exact departure investment, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This quiet-season edition is intentionally held within January to March." />
 
       <section className={styles.investment}>
         <div><span className={styles.sectionLabel}>Investment</span><h2>Four nights.<br /><em>A location the noise can&apos;t reach.</em></h2></div>

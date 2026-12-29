@@ -3,7 +3,7 @@ import { buildMetadata, websiteJsonLd } from "./seo";
 
 export const metadata = buildMetadata({
   title: "Ryravel | Bespoke Travel Designed Around How You Feel",
-  description: "Explore Ryravel's feeling-led private journeys across Africa. Bespoke requests for other destinations are welcome and reviewed personally.",
+  description: "Explore Ryravel's feeling-led private journeys worldwide. Bespoke requests are welcome and reviewed personally.",
   path: "/",
   absoluteTitle: true,
 });

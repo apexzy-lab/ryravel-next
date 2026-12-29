@@ -14,6 +14,7 @@ function faqFromMarkup(markup) {
 export default function EditorialSourcePage({ source, path, service }) {
   const parts = source.markup.split("__RYRAVEL_FEELING_QUIZ__");
   const structuredData = [];
+  if (path === "/about") structuredData.push({ "@context": "https://schema.org", "@type": "AboutPage", "@id": `${absoluteUrl(path)}#about`, url: absoluteUrl(path), name: "Our approach", about: { "@id": "https://ryravel.com/#organization" }, mainEntity: { "@type": "Person", name: "Maryangel Ajuzieogu", url: absoluteUrl("/about#curators"), worksFor: { "@id": "https://ryravel.com/#organization" } } });
   if (service) {
     structuredData.push({ "@context": "https://schema.org", "@type": "Service", "@id": `${absoluteUrl(path)}#service`, name: service.title, serviceType: service.title, description: source.description, url: absoluteUrl(path), provider: { "@id": "https://ryravel.com/#organization" }, areaServed: { "@type": "Place", name: "Worldwide" }, audience: { "@type": "Audience", audienceType: service.audience }, availableChannel: { "@type": "ServiceChannel", serviceUrl: absoluteUrl("/request") } });
   }

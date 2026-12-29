@@ -10,7 +10,7 @@ export default async function ConfirmJourneyNotes({ searchParams }) {
     <section className="newsletter-confirm-card">
       <span className="kicker">One last choice</span>
       <h1>Keep the journey in mind.</h1>
-      <p>You asked to receive occasional traveller case studies and carefully chosen journey notes from Ryravel. Please confirm that choice below. Your journey enquiry is already with our curators, whether or not you subscribe.</p>
+      <p>You asked to receive occasional traveler case studies and carefully chosen journey notes from Ryravel. Please confirm that choice below. Your journey inquiry is already with our curators, whether or not you subscribe.</p>
       {token ? <form action="/api/newsletter-confirm" method="post">
         <input type="hidden" name="token" value={token} />
         <button className="button button-red" type="submit">Confirm journey notes →</button>

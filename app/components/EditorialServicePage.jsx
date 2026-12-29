@@ -49,7 +49,7 @@ export default function EditorialServicePage({ content, service }) {
     </div></section>
 
     {content.responsibilities && <section className={`${styles.section} ${styles.tan}`} aria-labelledby="responsibility-heading"><div className={styles.wrap}>
-      <span className={styles.eyebrow}>Shared responsibility</span><h2 id="responsibility-heading">What leadership and the internal organiser need to <em>bring.</em></h2>
+      <span className={styles.eyebrow}>Shared responsibility</span><h2 id="responsibility-heading">What leadership and the internal organizer need to <em>bring.</em></h2>
       <div className={styles.comparison}>{content.responsibilities.map((column) => <article key={column.title}><span className={styles.smallLabel}>{column.label}</span><h3>{column.title}</h3><ul>{column.points.map((point) => <li key={point}>{point}</li>)}</ul></article>)}</div>
     </div></section>}
 

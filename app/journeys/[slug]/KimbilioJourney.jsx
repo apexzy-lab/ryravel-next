@@ -77,7 +77,7 @@ export default function KimbilioJourney({ journey }) {
 
       <section className={styles.fit} aria-labelledby="kimbilio-fit">
         <div><span className={styles.sectionLabel}>Is Kimbilio for you?</span><h2 id="kimbilio-fit">You are not looking for more to do.<br />You are looking to become unreachable.</h2></div>
-        <div><p>Kimbilio is designed for the traveller whose rest is usually interrupted by access, decisions and the expectation of an immediate answer.</p><ul><li>You want one remote camp rather than a moving itinerary.</li><li>You are comfortable letting Katavi, weather and wildlife set the rhythm.</li><li>You want boundaries for the return home, not only four quiet nights away.</li></ul><Link href={requestHref}>Ask a curator about Kimbilio →</Link></div>
+        <div><p>Kimbilio is designed for the traveler whose rest is usually interrupted by access, decisions and the expectation of an immediate answer.</p><ul><li>You want one remote camp rather than a moving itinerary.</li><li>You are comfortable letting Katavi, weather and wildlife set the rhythm.</li><li>You want boundaries for the return home, not only four quiet nights away.</li></ul><Link href={requestHref}>Ask a curator about Kimbilio →</Link></div>
       </section>
 
       <section className={styles.itinerary} aria-labelledby="kimbilio-itinerary">
@@ -123,7 +123,7 @@ export default function KimbilioJourney({ journey }) {
 
       <section className={styles.stay}>
         <div><span className={styles.sectionLabel}>Where You Stay</span><h2>One camp. No alternative offered, on purpose.</h2><p className={styles.hotelZone}>Katavi National Park</p><h3>Mbali Mbali Katavi</h3><p>Game package · fly-in only</p></div>
-        <strong>Nights 1–4</strong>
+        <strong>Nights 1 to 4</strong>
       </section>
 
       <section className={styles.return}>
@@ -139,7 +139,7 @@ export default function KimbilioJourney({ journey }) {
         </div>
       </section>
 
-      <JourneyAvailability journey={journey} title="When would you disappear?" copy="Choose a preferred date and who will travel. We will check the remote camp and shared-charter sequence as one itinerary, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This edition pauses outside June–October because the remote access is part of the design." />
+      <JourneyAvailability journey={journey} title="When would you disappear?" copy="Choose a preferred date and who will travel. We will check the remote camp and shared-charter sequence as one itinerary, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This edition pauses outside June to October because the remote access is part of the design." />
 
       <section className={styles.investment}>
         <div><span className={styles.sectionLabel}>Investment</span><h2>Four nights.<br />One decision that<br /><em>outlasts them.</em></h2></div>

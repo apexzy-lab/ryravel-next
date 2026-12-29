@@ -84,7 +84,7 @@ html:has(.new-home) body { background: #faf8f5; }
 .new-home .return-privacy { color: var(--home-muted); font-size: 12px; line-height: 1.6; margin-top: 1.25rem; }
 
 .new-home .principles { background: #fff; padding: 7rem 3.5rem; }
-.new-home .principles-grid { border-top: .5px solid var(--home-border); display: grid; grid-template-columns: repeat(3,1fr); margin-top: 4rem; }
+.new-home .principles-grid { border-top: .5px solid var(--home-border); display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 4rem; }
 .new-home .principle { padding: 2.5rem 2.5rem 2.5rem 0; }
 .new-home .principle + .principle { border-left: .5px solid var(--home-border); padding-left: 2.5rem; }
 .new-home .principle-num { color: var(--home-muted); font-size: 9px; letter-spacing: .2em; margin-bottom: 1.5rem; }

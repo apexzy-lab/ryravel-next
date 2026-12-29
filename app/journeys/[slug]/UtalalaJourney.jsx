@@ -74,7 +74,7 @@ export default function UtalalaJourney({ journey }) {
 
       <section className={styles.fit} aria-labelledby="utalala-fit">
         <div><span className={styles.sectionLabel}>Is Utalala for you?</span><h2 id="utalala-fit">A beach chair will not fix this.<br />Movement might.</h2></div>
-        <div><p>Utalala is for the traveller whose mind fills every empty room, but whose body still remembers that a quieter rhythm can be reached one step at a time.</p><ul><li>You are comfortable walking on natural, uneven ground.</li><li>You want one small bush camp rather than a fast-moving itinerary.</li><li>You want the phone left behind without turning disconnection into theatre.</li></ul><Link href={requestHref}>Ask a curator about Utalala →</Link></div>
+        <div><p>Utalala is for the traveler whose mind fills every empty room, but whose body still remembers that a quieter rhythm can be reached one step at a time.</p><ul><li>You are comfortable walking on natural, uneven ground.</li><li>You want one small bush camp rather than a fast-moving itinerary.</li><li>You want the phone left behind without turning disconnection into theatre.</li></ul><Link href={requestHref}>Ask a curator about Utalala →</Link></div>
       </section>
 
       <section className={styles.itinerary} aria-labelledby="utalala-itinerary">
@@ -106,7 +106,7 @@ export default function UtalalaJourney({ journey }) {
 
       <section className={styles.stay}>
         <div><span className={styles.sectionLabel}>Where You Stay</span><h2>A small camp under ancient mahogany trees.</h2><p className={styles.hotelZone}>South Luangwa National Park · Zambia</p><h3>Luwi Bush Camp</h3><p>Operated by Norman Carr Safaris · walking-safari specialists</p></div>
-        <strong>Nights 1–4</strong>
+        <strong>Nights 1 to 4</strong>
       </section>
 
       <section className={styles.return}>
@@ -118,15 +118,15 @@ export default function UtalalaJourney({ journey }) {
         <div><span className={styles.sectionLabel}>Available Months</span><h2>May through November.</h2><p>Walking is best once the bush thins out and the paths hold. July through October is the fullest peak stretch. Rates shift with the season, so each departure window is quoted individually rather than against one flat number.</p></div>
         <div className={styles.months} aria-label="Utalala travel season">
           {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((month, index) => <span className={index >= 4 && index <= 10 ? styles.openMonth : ""} key={month}>{month}</span>)}
-          <p className={styles.monthLegend}><b>Open</b> May through November<br />July–October is the peak walking season</p>
+          <p className={styles.monthLegend}><b>Open</b> May through November<br />July to October is the peak walking season</p>
         </div>
       </section>
 
-      <JourneyAvailability journey={journey} title="When would you walk into stillness?" copy="Choose a preferred date and who will travel. We will confirm Luwi space, the Lusaka–Mfuwe flight sequence and the exact departure investment, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This walking-led edition is intentionally held within May–November." />
+      <JourneyAvailability journey={journey} title="When would you walk into stillness?" copy="Choose a preferred date and who will travel. We will confirm Luwi space, the Lusaka to Mfuwe flight sequence and the exact departure investment, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This walking-led edition is intentionally held within May to November." />
 
       <section className={styles.investment}>
         <div><span className={styles.sectionLabel}>Investment</span><h2>Four nights.<br /><em>Stillness you earn on foot.</em></h2></div>
-<div className={styles.price}><small>From</small><strong>$6,250</strong><span>/ person sharing</span><JourneyPricingNote /><p>International flights to Lusaka, travel insurance, premium spirits, gratuities, and personal purchases are not included. Four nights fully inclusive at Luwi Bush Camp, guided walking safaris and game drives, park fees, return Lusaka–Mfuwe flights, the Departure Box, and the Ryravel journal are included.</p><div className={styles.priceActions}><Link href={requestHref}>Begin the conversation →</Link><Link className={styles.secondaryAction} href={callHref}>Request a private call</Link></div><small className={styles.reassurance}>A curator responds personally within one business day. Nothing is booked until you are ready.</small></div>
+<div className={styles.price}><small>From</small><strong>$6,250</strong><span>/ person sharing</span><JourneyPricingNote /><p>International flights to Lusaka, travel insurance, premium spirits, gratuities, and personal purchases are not included. Four nights fully inclusive at Luwi Bush Camp, guided walking safaris and game drives, park fees, return Lusaka to Mfuwe flights, the Departure Box, and the Ryravel journal are included.</p><div className={styles.priceActions}><Link href={requestHref}>Begin the conversation →</Link><Link className={styles.secondaryAction} href={callHref}>Request a private call</Link></div><small className={styles.reassurance}>A curator responds personally within one business day. Nothing is booked until you are ready.</small></div>
       </section>
 
       <JourneyTrustLayer />

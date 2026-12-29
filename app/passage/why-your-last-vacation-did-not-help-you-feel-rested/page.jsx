@@ -61,11 +61,11 @@ export default function VacationRestedArticle() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPassageSchema(schema)).replace(/</g, "\\u003c") }} />
     <div className={frame.header}>
       <Link className={frame.logo} href="/passage" aria-label="Passage, a Ryravel publication home">Passage <span>A Ryravel Publication</span></Link>
-      <nav className={frame.nav} aria-label="Passage sections"><Link href="/passage">Latest</Link><Link href="/passage#issue-01">Issue 01</Link><Link href="/passage#about-passage">About</Link></nav>
+      <nav className={frame.nav} aria-label="Passage sections"><Link href="/passage">Latest</Link><Link href="/passage#issue-01">Issue</Link><Link href="/passage#about-passage">About</Link></nav>
     </div>
     <main>
       <header className={styles.articleHeader}>
-        <span className={frame.eyebrow}>Passage · Essay 02</span>
+        <span className={frame.eyebrow}>Passage · Essay</span>
         <h1>Why Your Last Vacation Did Not Help You Feel <em>Rested</em></h1>
         <p className={styles.dek}>You changed the view, but the tiredness kept its seat. The research suggests the trip was given the wrong job.</p>
         <p className={styles.meta}>By <Link href="/about">Maryangel Ajuzieogu</Link><span>·</span><time dateTime="2026-11-03">November 3, 2026</time><span>·</span>9 min read</p>
@@ -84,7 +84,7 @@ export default function VacationRestedArticle() {
         <h2>The trip I gave the wrong <em>job</em></h2>
         <p>I took a resort trip to Zanzibar because I wanted solitude, and Zanzibar was where you go when you need to stop. I chose the resort first, the dates second, and my own needs not at all.</p>
         <p>Nothing about the trip was broken. It simply was not made for me. I came home more tired than I left, and I spent weeks puzzled by it. How could so little be wrong and nothing shift? Then I saw it. I had asked <em>where</em> and skipped <em>why.</em> I had chosen the destination and let the destination choose the rest.</p>
-        <p>That mistake is what this article is about. Someone who needs rest can book a challenge. Someone who needs challenge can book rest. Either way the trip works as designed and fails the traveller. The question under everything below is simple: is the trip built around what you need, or around where you want to be?</p>
+        <p>That mistake is what this article is about. Someone who needs rest can book a challenge. Someone who needs challenge can book rest. Either way the trip works as designed and fails the traveler. The question under everything below is simple: is the trip built around what you need, or around where you want to be?</p>
 
         <h2>Why a place cannot answer <em>that</em></h2>
         <p>In my view, a destination is the easiest thing to sell, because a photograph of a beach is more immediate than a conversation about exhaustion. But a beach cannot tell whether you need to move or to stop. A mountain cannot tell whether you need to prove something or to surrender. The place is neutral. Your need is not.</p>
@@ -99,7 +99,7 @@ export default function VacationRestedArticle() {
 
         <h2>The real reason the tiredness <em>stayed</em></h2>
         <p>Psychologists Sabine Sonnentag and Charlotte Fritz describe four experiences involved in recovery: <em>detachment, relaxation, mastery and control.</em> The 2025 review found psychological detachment and physical activity among the experiences most associated with improved wellbeing. Not thinking about work is different from merely being away from it.</p>
-        <p>You can sit on a terrace for ten days, body perfectly still, while your attention stays with a hiring decision, a client, a number that looked wrong on the last call. The body has travelled. The load has not.</p>
+        <p>You can sit on a terrace for ten days, body perfectly still, while your attention stays with a hiring decision, a client, a number that looked wrong on the last call. The body has traveled. The load has not.</p>
         <p>The return squeezes the trip from the other end. A <a href="https://www.pewresearch.org/short-reads/2023/08/10/more-than-4-in-10-u-s-workers-dont-take-all-their-paid-time-off/" target="_blank" rel="noopener noreferrer">Pew survey</a> found that 46% of US workers offered paid time off took less than they were allowed. Among those who took less, 49% worried about falling behind and 43% felt badly about colleagues taking on extra work. For a founder with no one to hand the work to, the fear may run deeper, though that is inference, not a finding.</p>
 
         <h2>Rest and challenge are not <em>rivals</em></h2>
@@ -119,7 +119,7 @@ export default function VacationRestedArticle() {
 
         <h2>How to come <em>home</em></h2>
         <p>The studies suggest a different shape for the next trip. Give yourself time to prepare. While you are away, decide in advance who can reach you and for what. Treat the return as part of the trip, leaving room to reacclimate before work resumes.</p>
-        <p>In a <a href="https://pubmed.ncbi.nlm.nih.gov/42099929/" target="_blank" rel="noopener noreferrer">2026 randomized trial of 190 workers</a>, participants using a recovery app reported less work-related rumination two weeks after vacation than those on a waiting list. The groups included 91 and 99 people, and the between-group effect size was 0.67 in magnitude. It is one trial of one tool, not a rule for every traveller.</p>
+        <p>In a <a href="https://pubmed.ncbi.nlm.nih.gov/42099929/" target="_blank" rel="noopener noreferrer">2026 randomized trial of 190 workers</a>, participants using a recovery app reported less work-related rumination two weeks after vacation than those on a waiting list. The two arms included 91 and 99 people, and the between-arm effect size was 0.67 in magnitude. It is one trial of one tool, not a rule for every traveler.</p>
         <p>When you choose a provider, ask what state the trip is designed to leave you in, how work will reach you, and what happens on your first two days home.</p>
 
         <h2>What we cannot <em>promise</em></h2>
@@ -139,9 +139,9 @@ export default function VacationRestedArticle() {
         <div className={styles.sources}><h2>Sources &amp; further reading</h2><ul>{sources.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></div>
       </article>
 
-      <aside className={styles.authorBox} aria-label="About the author"><Image src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width={106} height={106} /><div><h2>Maryangel Ajuzieogu</h2><p className={styles.authorRole}>Founder, Ryravel</p><p>Maryangel designs journeys around each traveller&apos;s brief and writes about the emotional territory of travel.</p></div></aside>
+      <aside className={styles.authorBox} aria-label="About the author"><Image src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width={106} height={106} /><div><h2>Maryangel Ajuzieogu</h2><p className={styles.authorRole}>Founder, Ryravel</p><p>Maryangel designs journeys around each traveler&apos;s brief and writes about the emotional territory of travel.</p></div></aside>
 
-      <section className={styles.related} aria-labelledby="related-title"><span className={frame.eyebrow}>More from Passage</span><h2 id="related-title">Keep reading</h2><div className={local.relatedLinks}><Link href="/passage/transformational-travel-vs-wellness-retreat"><span>The Category · Essay 01</span><strong>Transformational Travel vs. a Wellness Retreat</strong><small>Read the essay →</small></Link><Link href="/the-return"><span>From Ryravel</span><strong>The Return</strong><small>Explore the approach →</small></Link></div><Link className={styles.backLink} href="/passage">Explore Passage <span aria-hidden="true">→</span></Link></section>
+      <section className={styles.related} aria-labelledby="related-title"><span className={frame.eyebrow}>More from Passage</span><h2 id="related-title">Keep reading</h2><div className={local.relatedLinks}><Link href="/passage/transformational-travel-vs-wellness-retreat"><span>The Category · Essay</span><strong>Transformational Travel vs. a Wellness Retreat</strong><small>Read the essay →</small></Link><Link href="/the-return"><span>From Ryravel</span><strong>The Return</strong><small>Explore the approach →</small></Link></div><Link className={styles.backLink} href="/passage">Explore Passage <span aria-hidden="true">→</span></Link></section>
     </main>
   </div>;
 }

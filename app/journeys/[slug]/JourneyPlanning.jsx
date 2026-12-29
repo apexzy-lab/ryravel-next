@@ -24,9 +24,9 @@ export function JourneyAvailability({ journey, title, copy, openMonths, closedNo
       </div>
       <form action="/request" method="get">
         <label>Preferred start date<input type="date" name="start-date" required /></label>
-        <label>Travelling as<select name="party" defaultValue="2 people sharing"><option>2 people sharing</option><option>Solo traveller</option><option>3–4 people</option><option>5–8 people</option><option>9+ people</option></select></label>
+        <label>Traveling as<select name="party" defaultValue="2 people sharing"><option>Solo traveler</option><option>2 people sharing</option><option>3 to 4 people</option><option>5 to 8 people</option><option>9+ people</option></select></label>
         {hiddenJourneyFields(journey)}
-        <button type="submit">Check availability →</button>
+        <button type="submit">Plan {journey.title} privately →</button>
         <small>{confirmationNote}</small>
       </form>
     </section>
@@ -71,7 +71,7 @@ export function StillnessAlternatives({ currentSlug }) {
 }
 
 export function ExhaustedAlternatives({ currentSlug }) {
-  const collection = ["the-reset", "ex6", "ex9", "rn9"];
+  const collection = ["the-reset", "the-complete-restoration", "pure-decompression", "beach-then-wilderness"];
   const currentIndex = Math.max(collection.indexOf(currentSlug), 0);
   const cards = [...collection.slice(currentIndex + 1), ...collection.slice(0, currentIndex)]
     .map(journeyFor)
@@ -91,4 +91,29 @@ export function ExhaustedAlternatives({ currentSlug }) {
       <Link className={styles.relatedAll} href="/journeys/exhausted">Explore the complete Exhausted Collection →</Link>
     </section>
   );
+}
+
+export function HomecomingAlternatives({ currentSlug }) {
+  const collection = ["calving-season", "calving-isolation", "full-calving-arc"];
+  const cards = collection.filter((slug) => slug !== currentSlug).map(journeyFor).filter(Boolean);
+  return <section className={styles.related} aria-labelledby={`${currentSlug}-related`}>
+    <header><span className={styles.sectionLabel}>Continue within The Homecoming</span><h2 id={`${currentSlug}-related`}>The same arc.<br />A different pace.</h2></header>
+    <div>{cards.map((journey) => <Link className={styles.relatedCard} href={`/journeys/${journey.slug}`} key={journey.slug}>
+      <img src={journey.image} alt={journey.imageAlt} loading="lazy" /><i aria-hidden="true" />
+      <span>{journey.nights} nights · {journey.destination}</span><h3>{journey.title}</h3><p>{journey.tagline}</p><b>Explore journey →</b>
+    </Link>)}</div>
+    <Link className={styles.relatedAll} href="/journeys/disconnected">Explore The Homecoming →</Link>
+  </section>;
+}
+
+export function JourneyReturn() {
+  return <section className="journey-return-section" aria-labelledby="journey-return-title"><div><span className={styles.sectionLabel}>The Return</span><h2 id="journey-return-title">The journey ends.<br /><em>The change does not.</em></h2></div><p>Then <Link href="/the-return">The Return</Link>: check-ins after you land, and the Silent Documentary.</p></section>;
+}
+
+export function JourneyPolicyLinks() {
+  return <nav className="journey-policy-links" aria-label="Journey policies"><Link href="/policies">Policy overview</Link><Link href="/terms">Booking terms</Link><Link href="/cancellations">Cancellations &amp; refunds</Link><Link href="/travel-information">Before you travel</Link></nav>;
+}
+
+export function JourneyInclusions({ included, excluded }) {
+  return <section className="journey-inclusions" aria-label="What is and is not included"><article><span>Included</span><p>{included}</p></article><article><span>Not included</span><p>{excluded}</p></article></section>;
 }

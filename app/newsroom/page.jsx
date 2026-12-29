@@ -36,7 +36,7 @@ export default function NewsroomPage() {
           <div className={styles.updateMain}>{update.image && <Link className={styles.updateImage} href={update.path}><img src={update.image} alt="Portrait of Ryravel founder Maryangel Ajuzieogu" width="1861" height="2560" loading="lazy" /></Link>}<div className={styles.updateBody}><h3><Link href={update.path}>{update.title}</Link></h3><p>{update.summary}</p><Link className={styles.read} href={update.path}>{update.action} <span aria-hidden="true">↗</span></Link></div></div>
         </article>)}
       </div>
-      <div className={styles.media}><div><span className={styles.eyebrow}>Media contact</span><h2>Need to verify a statement?</h2><p>For press enquiries, interview requests or confirmation of an official notice, contact Ryravel directly.</p></div><a href="mailto:hello@ryravel.com">hello@ryravel.com <span aria-hidden="true">↗</span></a></div>
+      <div className={styles.media}><div><span className={styles.eyebrow}>Media contact</span><h2>Need to verify a statement?</h2><p>For press inquiries, interview requests or confirmation of an official notice, contact Ryravel directly.</p></div><a href="mailto:retreats@ryravel.com">retreats@ryravel.com <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>;
 }

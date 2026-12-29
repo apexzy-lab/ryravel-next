@@ -1,30 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HeroVideo from "./HeroVideo";
 import { journeys as journeyCatalogue } from "../data";
 import { caseStudies } from "../case-studies/caseStudies";
-
-const arcs = {
-  exhausted: { label: "Exhausted, The Restoration", name: <>The <em>Restoration</em></>, desc: "Your arc begins with permission to stop. Six, nine, or eleven nights of coast, stillness, and the kind of sleep that actual rest produces. We take care of everything so you do not have to think.", url: "/journeys/ex6" },
-  romantic: { label: "Romantic, The Reawakening", name: <>The <em>Reawakening</em></>, desc: "Your arc begins with presence. Privacy, unhurried time and a journey designed for two people who want to choose each other again.", waitlist: true },
-  restless: { label: "Restless, The Unleashing", name: <>The <em>Unleashing</em></>, desc: "Your arc begins with challenge. The destination follows the kind of movement, discovery and transformation you are ready to meet.", waitlist: true },
-  curious: { label: "Curious, The Awakening", name: <>The <em>Awakening</em></>, desc: "Your arc begins with witness. People, places and ideas that teach differently from anything a library offers.", waitlist: true },
-  disconnected: { label: "Disconnected, The Return", name: <>The <em>Return</em></>, desc: "Your arc begins with reconnection. A private journey designed around finding your way back to yourself and what matters.", url: "/journeys#disconnected" },
-  celebratory: { label: "Celebratory, The Milestone", name: <>The <em>Milestone</em></>, desc: "Your arc begins with ritual. A milestone this significant deserves a setting that holds its full weight. We design peak joy as ceremony, not indulgence.", waitlist: true },
-  purposeful: { label: "Purposeful, The Alignment", name: <>The <em>Alignment</em></>, desc: "Your arc begins with witness. A journey that connects your time away with the life you return to.", waitlist: true },
-  isolated: { label: "Isolated, The Gathering", name: <>The <em>Gathering</em></>, desc: "Your arc begins with belonging. We design for collective joy, shared memory and the kind of laughter that still echoes two years later.", waitlist: true },
-};
+import { feelingArcs, openFeeling } from "../feelingArcs";
 
 const questions = [
-  { q: "Right now, honestly, how are you?", opts: [["Running on empty, depleted, in need of genuine rest", "exhausted"], ["Restless and physically itching to move, to do something hard", "restless"], ["Disconnected from myself, from the people I love, from what matters", "disconnected"], ["In a relationship that needs a real moment together", "romantic"], ["Searching for meaning, wanting to witness something that matters", "purposeful"], ["Craving deep connection with people I love", "isolated"]] },
-  { q: "What do you most need this journey to give you?", opts: [["Permission to completely stop", "exhausted"], ["A challenge that proves something to me about myself", "restless"], ["Silence, real silence, with no demands on my time", "disconnected"], ["Experiences that genuinely change how I see the world", "curious"], ["Joy shared with the people I love most", "isolated"], ["A setting worthy of a milestone I have been waiting for", "celebratory"]] },
-  { q: "How do you want to feel on the last morning?", opts: [["Rested in a way I had forgotten was possible", "exhausted"], ["Proud of something I did not know I could do", "restless"], ["Clear, quiet, and ready to re-enter my life", "disconnected"], ["Closer to the person I came with than I have been in years", "romantic"], ["Like the world is bigger and more urgent than I remembered", "purposeful"], ["Certain that this was exactly right for exactly now", "celebratory"]] },
+  { q: "Right now, honestly, how are you?", opts: [...feelingArcs.map((arc) => [arc.choice, arc.slug]), [openFeeling.choice, "open"]] },
+  { q: "Who is traveling?", opts: [["Just me", "solo"], ["The two of us", "couple"], ["My family", "family"], ["My team", "team"]] },
+  { q: "When are you thinking of going?", opts: [["In the next 3 months", "0-3"], ["In 3 to 6 months", "3-6"], ["In 6 to 12 months", "6-12"], ["I'm not sure yet", "unsure"]] },
 ];
 
 const homepageJourneys = journeyCatalogue.filter((journey) => journey.arc !== "stillness");
-const journeyNames = { ex6: "The Complete Restoration", ex9: "Pure Decompression", rn9: "Beach, Then Wilderness" };
+const journeyNames = { "the-complete-restoration": "The Complete Restoration", "pure-decompression": "Pure Decompression", "beach-then-wilderness": "Beach, Then Wilderness" };
 const homepageStories = caseStudies.slice(0, 3);
 
 function SelectedJourneys() {
@@ -102,11 +92,11 @@ function SelectedJourneys() {
         const clone = index >= homepageJourneys.length;
         const name = journeyNames[journey.slug] || journey.title;
         const active = !clone && index === position;
-        return <article className="cinematic-slide" key={index} aria-hidden={!active} inert={!active ? true : undefined} aria-roledescription="slide" aria-label={`${index + 1} of ${homepageJourneys.length}: ${name}`}>
+        return <article className="cinematic-slide" key={index} aria-hidden={clone || !active} inert={clone || !active ? true : undefined} aria-roledescription="slide" aria-label={clone ? undefined : `${index + 1} of ${homepageJourneys.length}: ${name}`}>
           <img className="cinematic-photo" src={journey.image} alt="" loading={index < 2 ? "eager" : "lazy"} />
           <div className="cinematic-shade" />
           <div className="cinematic-copy">
-            <p className="cinematic-arc">{journey.arc === "exhausted" ? "Exhausted · The Restoration" : "Disconnected · The Return"}</p>
+            <p className="cinematic-arc">{journey.arc === "exhausted" ? "Exhausted · The Restoration" : "Disconnected · The Homecoming"}</p>
             <h3>{name}</h3>
             <p className="cinematic-description">{journey.description}</p>
             <p className="cinematic-meta"><span>{journey.nights} nights · {journey.destination}</span><span>From {journey.price} / person</span></p>
@@ -130,16 +120,12 @@ export function FeelingQuiz() {
   const [answers, setAnswers] = useState([]);
   const [selected, setSelected] = useState(null);
   const [complete, setComplete] = useState(false);
-  const winner = useMemo(() => {
-    if (!complete) return null;
-    const counts = answers.reduce((all, answer) => ({ ...all, [answer]: (all[answer] || 0) + 1 }), {});
-    return arcs[Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0]];
-  }, [answers, complete]);
+  const winner = complete ? feelingArcs.find((arc) => arc.slug === answers[0]) : null;
 
   function next() {
     if (!selected) return;
     setAnswers([...answers, selected]);
-    if (step === questions.length - 1) setComplete(true);
+    if (step === questions.length - 1 || (step === 0 && selected === "open")) setComplete(true);
     else { setStep(step + 1); setSelected(null); }
   }
 
@@ -153,8 +139,8 @@ export function FeelingQuiz() {
   return <section className="quiz-section" id="feeling-quiz">
     <div className="quiz-intro"><span className="kicker">Begin with a feeling</span><h2 className="serif-h2">Find your <em>arc</em></h2><p>Answer a few questions. We will show you where your journey begins.</p></div>
     <div className="quiz-panel"><div className="quiz-bar"><div className="quiz-bar-fill" style={{ width: complete ? "100%" : `${((step + 1) / questions.length) * 100}%` }} /></div>
-      {!complete ? <div className="quiz-inner"><p className="quiz-step">Step {step + 1} of {questions.length}</p><h3 className="quiz-q">{questions[step].q}</h3><div className="quiz-opts">{questions[step].opts.map(([text, answer]) => <button type="button" aria-pressed={selected === answer} className={`quiz-opt${selected === answer ? " sel" : ""}`} key={text} onClick={() => setSelected(answer)}>{text}</button>)}</div><div className="quiz-nav"><button type="button" className="quiz-back" onClick={back} disabled={step === 0}>← Back</button><button type="button" className="quiz-fwd" onClick={next} disabled={!selected}>{step === questions.length - 1 ? "See my arc →" : "Next →"}</button></div></div> :
-        <div className="quiz-result show" aria-live="polite"><p className="quiz-res-arc">{winner.label}{winner.waitlist ? " · Waitlist" : " · Launched"}</p><h3 className="quiz-res-name">{winner.name}</h3><p className="quiz-res-desc">{winner.desc}</p><div className="quiz-res-btns">{winner.waitlist ? <a className="btn-primary" href={`mailto:hello@ryravel.com?subject=${encodeURIComponent(`Waitlist interest: ${winner.label}`)}`}>Ask to be notified</a> : <Link className="btn-primary" href={winner.url}>Explore this arc</Link>}<button type="button" className="quiz-restart" onClick={restart}>Start again</button></div></div>}
+      {!complete ? <div className="quiz-inner"><p className="quiz-step">Step {step + 1} of {questions.length}</p><h3 className="quiz-q">{questions[step].q}</h3><div className="quiz-opts">{questions[step].opts.map(([text, answer]) => <button type="button" aria-pressed={selected === answer} className={`quiz-opt${selected === answer ? " sel" : ""}`} key={text} onClick={() => { setSelected(answer); if (step === 0 && answer !== "open") { const url = new URL(window.location.href); url.searchParams.set("feeling", answer); window.history.replaceState(null, "", url); } }}>{text}</button>)}</div>{step === 0 && <p>This is guided self-discovery, not an assessment. A curator always makes the final call with you.</p>}<div className="quiz-nav"><button type="button" className="quiz-back" onClick={back} disabled={step === 0}>← Back</button><button type="button" className="quiz-fwd" onClick={next} disabled={!selected}>{step === questions.length - 1 ? "See my arc →" : "Next →"}</button></div></div> :
+        <div className="quiz-result show" aria-live="polite">{winner ? <><p className="quiz-res-arc">{winner.feeling} · {winner.name}</p><h3 className="quiz-res-name">{winner.launched ? "Your journey begins with" : "Your arc is"} {winner.name}.</h3><p className="quiz-res-desc">{winner.launched ? "Explore the published journeys for this arc, or tell us what you are going through." : "Published journeys for this arc are coming. Tell us what you're going through, and we will design yours."}</p><div className="quiz-res-btns"><Link className="btn-primary" href={`/request?arc=${winner.slug}`}>Tell us what you're going through →</Link>{!winner.launched && <a href={`mailto:welcome@ryravel.com?subject=${encodeURIComponent(`Notify me: ${winner.feeling}`)}`}>Notify me when journeys launch →</a>}</div></> : <><h3 className="quiz-res-name">That is a good place to start.</h3><p className="quiz-res-desc">Tell us how you are, in your own words, and a curator will help you find your arc.</p><Link className="btn-primary" href="/request">Begin the conversation →</Link></>}<button type="button" className="quiz-restart" onClick={restart}>Start again</button></div>}
     </div>
   </section>;
 }
@@ -165,13 +151,13 @@ export default function HomepageExperience() {
 
     <div className="ticker" aria-hidden="true"><div className="ticker-inner">{["Worldwide bespoke journeys", "24/7 curator support", "No two journeys alike", "Emotion-led by design", "Human-curated worldwide", "Worldwide bespoke journeys", "24/7 curator support", "No two journeys alike", "Emotion-led by design", "Human-curated worldwide"].map((item, index) => <span className="ticker-item" key={`${item}-${index}`}>{item}</span>)}</div></div>
 
-    <section className="manifesto"><div className="manifesto-left"><span className="kicker">The Ryravel manifesto</span><h2>Travel is not a reward<br />for <em>surviving</em><br />your life.</h2></div><div className="manifesto-right"><p>It is not an escape. It is not a status symbol. Travel is the most direct path from <em>who you are right now</em> to <em>who you are capable of becoming.</em></p><p>But only if it begins with the right question. Not where do you want to go, but <em>how do you want to feel?</em></p><span className="manifesto-sig">Ryravel, founded on a feeling. Built for The Return.</span></div></section>
+    <section className="manifesto"><div className="manifesto-left"><span className="kicker">The Ryravel manifesto</span><h2>Travel is not a reward<br />for <em>surviving</em><br />your life.</h2></div><div className="manifesto-right"><p>It is not a status symbol. Travel is the most direct path from <em>who you are right now</em> to <em>who you are capable of becoming.</em></p><p>But only if it begins with the right question. Not where do you want to go, but <em>how do you want to feel?</em></p><span className="manifesto-sig">Ryravel, founded on a feeling. Built for The Return.</span></div></section>
 
-    <section className="return-section"><div className="return-header"><div><span className="kicker">The Return · Traveller case studies</span><h2 className="serif-h2">The journey ends.<br /><em>The change does not.</em></h2></div><Link className="return-link" href="/case-studies">Explore the case studies →</Link></div><div className="return-grid">{homepageStories.map((study) => <article className="return-card" key={study.slug}><p className="return-arc">{study.arc}</p><div className="return-row"><p className="return-label">Their journey</p><p className="return-text">{study.intro}</p></div><div className="return-row"><p className="return-label">In their words</p><blockquote className="return-text"><em>“{study.quote}”</em></blockquote></div><p className="return-name">{study.traveller}</p><p className="return-journey">{study.destination} · {study.dates}</p><Link className="return-story-link" href={`/case-studies/${study.slug}`}>Read the full story →</Link></article>)}</div><p className="return-privacy">Some names and identifying details are changed to protect travellers’ privacy. Every return is personal; outcomes are not guaranteed.</p></section>
+    <section className="return-section"><div className="return-header"><div><span className="kicker">Case studies</span><h2 className="serif-h2">What came home <em>with them.</em></h2></div><Link className="return-link" href="/case-studies">Explore the case studies →</Link></div><div className="return-grid">{homepageStories.map((study) => <article className="return-card" key={study.slug}><p className="return-arc">{study.arc}</p><div className="return-row"><p className="return-label">Their journey</p><p className="return-text">{study.intro}</p></div><div className="return-row"><p className="return-label">In their words</p><blockquote className="return-text"><em>“{study.quote}”</em></blockquote></div><p className="return-name">{study.traveller}</p><p className="return-journey">{study.destination} · {study.dates}</p><Link className="return-story-link" href={`/case-studies/${study.slug}`}>Read the full story →</Link></article>)}</div><p className="return-privacy">Every journey is designed directly by Maryangel Ajuzieogu, founder of Ryravel. <Link href="/about#curators">Meet the founder →</Link></p><p className="return-privacy">Real journeys, documented from before the trip to after the return. Some names are changed for privacy. Real names are shared with permission. Outcomes are personal.</p></section>
 
-    <section className="principles"><span className="kicker">What we do and why we do it</span><h2 className="serif-h2">Built differently, <em>on purpose</em></h2><div className="principles-grid">{[["01", "We begin with feeling", "Before a destination is suggested, we ask how you want to feel. The answer is the architecture of everything that follows."], ["02", "We curate, not catalogue", "Every journey begins with your conversation and exists only once. There is no template. There is only yours."], ["03", "We design backwards from The Return", "The final day is not checkout. It is the beginning. We design the journey around who you need to be when you come back."]].map(([number, title, copy]) => <article className="principle" key={number}><p className="principle-num">{number}</p><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+    <section className="principles"><span className="kicker">The Ryravel method</span><h2 className="serif-h2">Travel designed backwards from <em>The Return.</em></h2><div className="principles-grid">{[["01", "Begin with a feeling", "We start with how you are right now. Dates and destinations come after."], ["02", "Design the arc", "Arrival, the middle and the return each get their own pace."], ["03", "Place only what matters", "Every experience has a reason to be there. Geography is not the brief. You are."], ["04", "Plan the return.", "Every journey closes with a deliberate bridge back to daily life."]].map(([number, title, copy]) => <article className="principle" key={number}><p className="principle-num">{number}</p><h3>{title}</h3><p>{copy}</p></article>)}</div><Link className="all-link" href="/about#method">How we design →</Link></section>
 
-    <section className="home-travel-styles"><div><span className="kicker">Worldwide journey design</span><h2 className="serif-h2">The world is available.<br /><em>The brief is personal.</em></h2><p>Our published journeys currently focus on Africa. For families, couples, solo travellers and leadership teams, we also consider bespoke requests beyond the collection.</p><Link className="all-link" href="/travel-styles">Explore every travel style →</Link></div><nav aria-label="Travel styles">{[["Worldwide private travel", "/luxury-travel-planning"], ["Luxury family travel", "/luxury-family-travel"], ["Bespoke honeymoons", "/luxury-honeymoons"], ["Private wellness retreats", "/luxury-wellness-retreats"], ["Corporate & leadership retreats", "/luxury-corporate-retreats"], ["Emotion-led journeys", "/transformational-travel"]].map(([label, href], index) => <Link href={href} key={href}><span>0{index + 1}</span><span className="home-travel-style-copy"><strong>{label}</strong>{index === 5 && <small>Journeys designed around how you want to feel when you come back, not where you want to go.</small>}</span><i>Explore →</i></Link>)}</nav></section>
+    <section className="home-travel-styles"><div><span className="kicker">Worldwide journey design</span><h2 className="serif-h2">The world is available.<br /><em>The brief is personal.</em></h2><p>For families, couples, solo travelers and leadership teams, we consider bespoke requests beyond the collection.</p><Link className="all-link" href="/travel-styles">Explore every travel style →</Link></div><nav aria-label="Travel styles">{[["Luxury travel planning", "/luxury-travel-planning", "Private journeys that start with what you're going through, not where you want to go."], ["Family and multigenerational travel", "/luxury-family-travel", "Family journeys that ask less of the family organizer."], ["Honeymoons and journeys for two", "/luxury-honeymoons", "A honeymoon designed for the two people taking it."], ["Restorative travel", "/luxury-wellness-retreats", "Rest before programming, designed around what recovery means to you."], ["Team Restoration retreats", "/luxury-corporate-retreats", "Retreats for teams that need more than a change of scenery."], ["Emotion-led journeys", "/transformational-travel", "Journeys designed around how you want to feel when you come back, not where you want to go."]].map(([label, href, description], index) => <Link href={href} key={href}><span>0{index + 1}</span><span className="home-travel-style-copy"><strong>{label}</strong><small>{description}</small></span><i>Explore →</i></Link>)}</nav></section>
 
     <SelectedJourneys />
 

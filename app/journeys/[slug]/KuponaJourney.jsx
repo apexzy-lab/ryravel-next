@@ -74,7 +74,7 @@ export default function KuponaJourney({ journey }) {
 
       <section className={styles.fit} aria-labelledby="kupona-fit">
         <div><span className={styles.sectionLabel}>Is Kupona for you?</span><h2 id="kupona-fit">You are still carrying everyone.<br />You can feel the reserve thinning.</h2></div>
-        <div><p>Kupona is designed for the traveller who remains capable, dependable and deeply depleted, and who needs the journey to ask less before the body can answer honestly.</p><ul><li>You want one riverfront reserve, not a moving itinerary.</li><li>You want meals, mornings and movement to follow your body rather than a clock.</li><li>You want restoration to continue after the flight home.</li></ul><Link href={requestHref}>Ask a curator about Kupona →</Link></div>
+        <div><p>Kupona is designed for the traveler who remains capable, dependable and deeply depleted, and who needs the journey to ask less before the body can answer honestly.</p><ul><li>You want one riverfront reserve, not a moving itinerary.</li><li>You want meals, mornings and movement to follow your body rather than a clock.</li><li>You want restoration to continue after the flight home.</li></ul><Link href={requestHref}>Ask a curator about Kupona →</Link></div>
       </section>
 
       <section className={styles.itinerary} aria-labelledby="kupona-itinerary">
@@ -101,7 +101,7 @@ export default function KuponaJourney({ journey }) {
 
       <section className={styles.stay}>
         <div><span className={styles.sectionLabel}>Where You Stay</span><h2>One reserve, 15 kilometres of river to yourself.</h2><p className={styles.hotelZone}>Matetsi Private Reserve, Victoria Falls</p><h3>Matetsi Victoria Falls</h3><p>Private suite with plunge pool · Zambezi River frontage</p></div>
-        <strong>Nights 1–4</strong>
+        <strong>Nights 1 to 4</strong>
       </section>
 
       <section className={styles.return}>
@@ -117,7 +117,7 @@ export default function KuponaJourney({ journey }) {
         </div>
       </section>
 
-      <JourneyAvailability journey={journey} title="When would you let the reserve return?" copy="Choose a preferred date and who will travel. We will confirm the riverfront suite and the complete Matetsi sequence, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This edition is intentionally held within January–March." />
+      <JourneyAvailability journey={journey} title="When would you let the reserve return?" copy="Choose a preferred date and who will travel. We will confirm the riverfront suite and the complete Matetsi sequence, then return with what is genuinely available." openMonths={journey.availableMonths} closedNote="This edition is intentionally held within January to March." />
 
       <section className={styles.investment}>
         <div><span className={styles.sectionLabel}>Investment</span><h2>Four nights.<br />What&apos;s depleted,<br /><em>given room to refill.</em></h2></div>

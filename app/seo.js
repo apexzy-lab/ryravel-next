@@ -1,6 +1,6 @@
 export const SITE_URL = "https://ryravel.com";
 export const SITE_NAME = "Ryravel";
-export const DEFAULT_DESCRIPTION = "Ryravel designs feeling-led private journeys across Africa, with bespoke travel requests considered worldwide.";
+export const DEFAULT_DESCRIPTION = "Ryravel designs feeling-led private journeys worldwide, built around what travelers need from the journey and the return.";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
@@ -9,15 +9,16 @@ export function absoluteUrl(path = "/") {
 export function buildMetadata({ title, description = DEFAULT_DESCRIPTION, path = "/", image, type = "website", robots, absoluteTitle = false, keywords } = {}) {
   const canonical = absoluteUrl(path);
   const images = image ? [{ url: absoluteUrl(image), alt: title || SITE_NAME }] : undefined;
+  const brandedTitle = title ? /(?:\s[·|]\s)Ryravel$/i.test(title) ? title : `${title} · ${SITE_NAME}` : `${SITE_NAME} | Bespoke Travel Designed Around How You Feel`;
 
   return {
-    title: absoluteTitle && title ? { absolute: title } : title,
+    title: title && (absoluteTitle || brandedTitle === title) ? { absolute: title } : title,
     description,
     ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical },
     robots: robots || { index: true, follow: true },
     openGraph: {
-      title: title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} | Bespoke Travel Designed Around How You Feel`,
+      title: brandedTitle,
       description,
       url: canonical,
       siteName: SITE_NAME,
@@ -27,7 +28,7 @@ export function buildMetadata({ title, description = DEFAULT_DESCRIPTION, path =
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
-      title: title ? `${title} · ${SITE_NAME}` : SITE_NAME,
+      title: title ? brandedTitle : SITE_NAME,
       description,
       ...(image ? { images: [absoluteUrl(image)] } : {}),
     },
@@ -54,8 +55,8 @@ export const organizationJsonLd = {
   telephone: "+1-760-514-0361",
   email: "curator@ryravel.com",
   description: DEFAULT_DESCRIPTION,
-  areaServed: ["Worldwide", "Africa", "Europe", "Asia", "Middle East", "Indian Ocean", "North America", "South America", "Oceania"],
-  knowsAbout: ["Bespoke luxury travel", "Worldwide private journeys", "Emotion-led travel design", "Luxury retreats", "Private safaris", "Island escapes", "Cultural journeys", "Celebration travel", "Family travel", "Private group travel"],
+  areaServed: ["Worldwide", "Europe", "Asia", "Middle East", "Indian Ocean", "North America", "South America", "Oceania"],
+  knowsAbout: ["Bespoke luxury travel", "Worldwide private journeys", "Emotion-led travel design", "Luxury retreats", "Private safaris", "Island journeys", "Cultural journeys", "Celebration travel", "Family travel", "Private team travel"],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+1-760-514-0361",
@@ -68,7 +69,7 @@ export const organizationJsonLd = {
     name: "Ryravel private journey collections",
     itemListElement: [
       ["Bespoke private travel", "/private-bespoke"],
-      ["Published emotion-led journeys across Africa", "/journeys"],
+      ["Published emotion-led journeys", "/journeys"],
       ["Worldwide luxury travel planning", "/luxury-travel-planning"],
       ["Luxury family travel", "/luxury-family-travel"],
       ["Bespoke luxury honeymoons", "/luxury-honeymoons"],
@@ -80,6 +81,7 @@ export const organizationJsonLd = {
   },
   sameAs: [
     "https://www.facebook.com/ryravelhq/",
+    "https://www.instagram.com/byryravel/",
     "https://linkedin.com/company/ryravel",
     "https://www.pinterest.com/ryravels/",
     "https://x.com/ryravelhq",

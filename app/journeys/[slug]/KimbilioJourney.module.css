@@ -22,6 +22,7 @@
 .meaning { color: rgba(255,255,255,.65); font-family: var(--font-serif); font-size: 16px; font-style: italic; }
 .heroBody h2 { font-family: var(--font-serif); font-size: clamp(28px,4vw,52px); font-weight: 400; line-height: 1.06; margin-top: 2rem; }
 .facts { align-items: stretch; backdrop-filter: blur(10px); background: rgba(10,12,8,.56); bottom: 0; display: grid; grid-template-columns: repeat(3,1fr); left: 0; margin: 0; position: absolute; right: 0; }
+.facts:has(> :nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .facts div { border-right: 1px solid rgba(255,255,255,.13); padding: 1.5rem clamp(1.5rem,4vw,4rem); }
 .facts dt { color: rgba(255,255,255,.48); font-size: 9px; letter-spacing: .2em; margin-bottom: .45rem; text-transform: uppercase; }
 .facts dd { font-family: var(--font-serif); font-size: clamp(15px,1.5vw,20px); margin: 0; }
@@ -171,6 +172,7 @@
   .opening { grid-template-columns: 1fr; }
   .openingAside { margin-top: 0; max-width: 520px; }
   .facts { grid-template-columns: 1fr; }
+  .facts:has(> :nth-child(4)) { grid-template-columns: 1fr; }
   .facts div { border-bottom: 1px solid rgba(255,255,255,.13); border-right: 0; padding-block: .8rem; }
   .facts dt { margin-bottom: .2rem; }
   .hero { min-height: 820px; }

@@ -5,7 +5,7 @@ import { absoluteUrl, buildMetadata } from "../seo";
 
 const featuredJourneys = journeys.filter((journey) => journey.arc !== "stillness");
 
-export const metadata = buildMetadata({ title: "Private Luxury Journeys Across Africa", description: "Explore Ryravel's published feeling-led journeys across Africa, including Restoration and Return. The Stillness Collection has its own page; bespoke requests beyond Africa are welcome.", path: "/journeys" });
+export const metadata = buildMetadata({ title: "Private Luxury Journeys · Ryravel", description: "Explore Ryravel's published feeling-led journeys, including The Restoration, The Homecoming and the Stillness Collection. Bespoke requests are welcome.", path: "/journeys" });
 
 const journeyCollectionJsonLd = {
   "@context": "https://schema.org",
@@ -19,5 +19,5 @@ const journeyCollectionJsonLd = {
 };
 
 export default function JourneysPage() {
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(journeyCollectionJsonLd) }} /><JourneysExperience journeys={featuredJourneys} /></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(journeyCollectionJsonLd) }} /><JourneysExperience journeys={journeys} /></>;
 }

@@ -5,7 +5,7 @@ import "./funnel.css";
 
 const stages = [
   ["journey_viewed", "Journey viewed"], ["plan_journey_clicked", "Plan clicked"],
-  ["form_started", "Form started"], ["enquiry_submitted", "Enquiry submitted"],
+  ["form_started", "Form started"], ["enquiry_submitted", "Inquiry submitted"],
   ["private_call_requested", "Private call requested"],
 ];
 
@@ -36,13 +36,13 @@ export default function FunnelReport() {
   const abandoned = overall("form_abandoned");
 
   return <main className="funnel-report" data-clarity-mask="true">
-    <div className="funnel-report-top"><div><a href="/curator-desk">← Curator desk</a><span>Private measurement</span><h1>Journey funnel</h1><p>Consent-based interactions, beside identified enquiry outcomes.</p></div><label>Reporting window<select value={days} onChange={(event) => setDays(Number(event.target.value))}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label></div>
+    <div className="funnel-report-top"><div><a href="/curator-desk">← Curator desk</a><span>Private measurement</span><h1>Journey funnel</h1><p>Consent-based interactions, beside identified inquiry outcomes.</p></div><label>Reporting window<select value={days} onChange={(event) => setDays(Number(event.target.value))}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label></div>
     {error ? <p className="funnel-report-error" role="alert">{error} <a href="/curator-desk">Open curator desk</a></p> : null}
     {loading ? <p>Loading the funnel…</p> : null}
     {report && !loading ? <>
       <div className="funnel-report-stages">{stages.map(([key, label]) => <article key={key}><span>{label}</span><strong>{overall(key)}</strong><small>consenting sessions</small></article>)}</div>
       <p className="funnel-report-note">{report.note} These stages are counts, not a verified person-by-person conversion path; ad blockers and consent choices affect coverage.</p>
-      <section><h2>By selected journey</h2><div className="funnel-report-table-wrap"><table><thead><tr><th>Journey slug</th>{stages.slice(0, 4).map(([, label]) => <th key={label}>{label}</th>)}<th>Identified enquiries</th><th>Qualified in curator desk</th></tr></thead><tbody>{slugs.map((slug) => <tr key={slug}><th><a href={`/journeys/${slug}`} target="_blank" rel="noopener noreferrer" title="Open journey in a new tab">{slug} ↗</a></th>{stages.slice(0, 4).map(([key]) => <td key={key}>{count(slug, key)}</td>)}<td>{Number(identified(slug)?.submitted || 0)}</td><td>{Number(identified(slug)?.qualified || 0)}</td></tr>)}</tbody></table>{!slugs.length ? <p>No consented journey events in this window yet.</p> : null}</div></section>
+      <section><h2>By selected journey</h2><div className="funnel-report-table-wrap"><table><thead><tr><th>Journey slug</th>{stages.slice(0, 4).map(([, label]) => <th key={label}>{label}</th>)}<th>Identified inquiries</th><th>Qualified in curator desk</th></tr></thead><tbody>{slugs.map((slug) => <tr key={slug}><th><a href={`/journeys/${slug}`} target="_blank" rel="noopener noreferrer" title="Open journey in a new tab">{slug} ↗</a></th>{stages.slice(0, 4).map(([key]) => <td key={key}>{count(slug, key)}</td>)}<td>{Number(identified(slug)?.submitted || 0)}</td><td>{Number(identified(slug)?.qualified || 0)}</td></tr>)}</tbody></table>{!slugs.length ? <p>No consented journey events in this window yet.</p> : null}</div></section>
       <section className="funnel-report-secondary"><h2>Where the form needs attention</h2><div><article><strong>{cases}</strong><span>Case studies opened</span></article><article><strong>{errors}</strong><span>Sessions with a validation error</span></article><article><strong>{abandoned}</strong><span>Sessions that left an unfinished form</span></article></div></section>
     </> : null}
   </main>;
