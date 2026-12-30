@@ -93,7 +93,7 @@ function SelectedJourneys() {
         const name = journeyNames[journey.slug] || journey.title;
         const active = !clone && index === position;
         return <article className="cinematic-slide" key={index} aria-hidden={clone || !active} inert={clone || !active ? true : undefined} aria-roledescription="slide" aria-label={clone ? undefined : `${index + 1} of ${homepageJourneys.length}: ${name}`}>
-          <img className="cinematic-photo" src={journey.image} alt="" loading={index < 2 ? "eager" : "lazy"} />
+          <img className="cinematic-photo" src={journey.image} alt={clone ? "" : journey.imageAlt || name} loading={index < 2 ? "eager" : "lazy"} />
           <div className="cinematic-shade" />
           <div className="cinematic-copy">
             <p className="cinematic-arc">{journey.arc === "exhausted" ? "Exhausted · The Restoration" : "Disconnected · The Homecoming"}</p>
@@ -121,6 +121,13 @@ export function FeelingQuiz() {
   const [selected, setSelected] = useState(null);
   const [complete, setComplete] = useState(false);
   const winner = complete ? feelingArcs.find((arc) => arc.slug === answers[0]) : null;
+  const matchingJourneys = winner?.launched ? journeyCatalogue.filter((journey) => journey.arc === winner.slug).slice(0, 4) : [];
+
+  function clearFeelingFromUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("feeling");
+    window.history.replaceState(null, "", url);
+  }
 
   function next() {
     if (!selected) return;
@@ -134,13 +141,13 @@ export function FeelingQuiz() {
     setStep(step - 1); setAnswers(answers.slice(0, -1)); setSelected(answers[answers.length - 1]);
   }
 
-  function restart() { setStep(0); setAnswers([]); setSelected(null); setComplete(false); }
+  function restart() { setStep(0); setAnswers([]); setSelected(null); setComplete(false); clearFeelingFromUrl(); }
 
   return <section className="quiz-section" id="feeling-quiz">
     <div className="quiz-intro"><span className="kicker">Begin with a feeling</span><h2 className="serif-h2">Find your <em>arc</em></h2><p>Answer a few questions. We will show you where your journey begins.</p></div>
     <div className="quiz-panel"><div className="quiz-bar"><div className="quiz-bar-fill" style={{ width: complete ? "100%" : `${((step + 1) / questions.length) * 100}%` }} /></div>
-      {!complete ? <div className="quiz-inner"><p className="quiz-step">Step {step + 1} of {questions.length}</p><h3 className="quiz-q">{questions[step].q}</h3><div className="quiz-opts">{questions[step].opts.map(([text, answer]) => <button type="button" aria-pressed={selected === answer} className={`quiz-opt${selected === answer ? " sel" : ""}`} key={text} onClick={() => { setSelected(answer); if (step === 0 && answer !== "open") { const url = new URL(window.location.href); url.searchParams.set("feeling", answer); window.history.replaceState(null, "", url); } }}>{text}</button>)}</div>{step === 0 && <p>This is guided self-discovery, not an assessment. A curator always makes the final call with you.</p>}<div className="quiz-nav"><button type="button" className="quiz-back" onClick={back} disabled={step === 0}>← Back</button><button type="button" className="quiz-fwd" onClick={next} disabled={!selected}>{step === questions.length - 1 ? "See my arc →" : "Next →"}</button></div></div> :
-        <div className="quiz-result show" aria-live="polite">{winner ? <><p className="quiz-res-arc">{winner.feeling} · {winner.name}</p><h3 className="quiz-res-name">{winner.launched ? "Your journey begins with" : "Your arc is"} {winner.name}.</h3><p className="quiz-res-desc">{winner.launched ? "Explore the published journeys for this arc, or tell us what you are going through." : "Published journeys for this arc are coming. Tell us what you're going through, and we will design yours."}</p><div className="quiz-res-btns"><Link className="btn-primary" href={`/request?arc=${winner.slug}`}>Tell us what you're going through →</Link>{!winner.launched && <a href={`mailto:welcome@ryravel.com?subject=${encodeURIComponent(`Notify me: ${winner.feeling}`)}`}>Notify me when journeys launch →</a>}</div></> : <><h3 className="quiz-res-name">That is a good place to start.</h3><p className="quiz-res-desc">Tell us how you are, in your own words, and a curator will help you find your arc.</p><Link className="btn-primary" href="/request">Begin the conversation →</Link></>}<button type="button" className="quiz-restart" onClick={restart}>Start again</button></div>}
+      {!complete ? <div className="quiz-inner"><p className="quiz-step">Step {step + 1} of {questions.length}</p><h3 className="quiz-q">{questions[step].q}</h3><div className="quiz-opts">{questions[step].opts.map(([text, answer]) => <button type="button" aria-pressed={selected === answer} className={`quiz-opt${selected === answer ? " sel" : ""}`} key={text} onClick={() => { setSelected(answer); if (step === 0) { if (answer === "open") clearFeelingFromUrl(); else { const url = new URL(window.location.href); url.searchParams.set("feeling", answer); window.history.replaceState(null, "", url); } } }}>{text}</button>)}</div>{step === 0 && <p>This is guided self-discovery, not an assessment. A curator always makes the final call with you.</p>}<div className="quiz-nav"><button type="button" className="quiz-back" onClick={back} disabled={step === 0}>← Back</button><button type="button" className="quiz-fwd" onClick={next} disabled={!selected}>{step === questions.length - 1 ? "See my arc →" : "Next →"}</button></div></div> :
+        <div className="quiz-result show" aria-live="polite">{winner ? <><p className="quiz-res-arc">{winner.feeling} · {winner.name}</p><h3 className="quiz-res-name">{winner.launched ? "Your journey begins with" : "Your arc is"} {winner.name}.</h3><p className="quiz-res-desc">{winner.launched ? "Explore the published journeys for this arc, or tell us what you are going through." : "Published journeys for this arc are coming. Tell us what you're going through, and we will design yours."}</p>{matchingJourneys.length > 0 && <div className="quiz-matches" aria-label="Journeys matching your arc">{matchingJourneys.map((journey) => <Link key={journey.slug} href={`/journeys/${journey.slug}`}><img src={journey.image} alt={journey.imageAlt || journey.title} loading="lazy" /><span><strong>{journey.title}</strong><small>{journey.nights} nights · {journey.destination}</small></span><span aria-hidden="true">→</span></Link>)}</div>}<div className="quiz-res-btns"><Link className="btn-primary" href={`/request?arc=${winner.slug}`}>Tell us what you're going through →</Link>{!winner.launched && <a href={`mailto:welcome@ryravel.com?subject=${encodeURIComponent(`Notify me: ${winner.feeling}`)}`}>Notify me when journeys launch →</a>}</div></> : <><h3 className="quiz-res-name">That is a good place to start.</h3><p className="quiz-res-desc">Tell us how you are, in your own words, and a curator will help you find your arc.</p><Link className="btn-primary" href="/request">Begin the conversation →</Link></>}<button type="button" className="quiz-restart" onClick={restart}>Start again</button></div>}
     </div>
   </section>;
 }

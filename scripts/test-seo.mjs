@@ -85,6 +85,19 @@ check("journey page narratives and unique CTAs", () => {
   includes("app/journeys/[slug]/JourneyPlanning.jsx", "Plan {journey.title} privately →");
   includes("app/journeys/[slug]/ResetJourney.jsx", 'href="/the-return"');
 });
+check("journey planning order, matching quiz, and current travel dates", () => {
+  for (const file of ["ResetJourney", "CalvingSeasonJourney", "CalvingIsolationJourney", "FullCalvingArcJourney", "ExhaustedRestoration", "ExhaustedRestorationSix", "ExhaustedRestorationNine"]) {
+    const source = read(`app/journeys/[slug]/${file}.jsx`);
+    const inclusions = source.indexOf("<JourneyInclusions included=");
+    const journeyReturn = source.indexOf("<JourneyReturn />", inclusions);
+    const investment = source.indexOf('className={styles.investment}', journeyReturn) >= 0 ? source.indexOf('className={styles.investment}', journeyReturn) : source.indexOf('className="restoration-price"', journeyReturn);
+    assert.ok(inclusions >= 0 && journeyReturn > inclusions && investment > journeyReturn, `${file} must show inclusions and The Return before investment`);
+  }
+  includes("app/components/HomepageExperience.jsx", 'aria-label="Journeys matching your arc"');
+  includes("app/request/page.jsx", "Choose this month or a future travel month.");
+  includes("app/api/enquiries/route.js", "Choose this month or a future travel month.");
+  includes("app/passage/page.jsx", "Trip for Two?");
+});
 check("journeys filters and shared feelings", () => {
   assert.equal(feelingArcs.length, 9);
   assert.equal(new Set(feelingArcs.map(({ slug }) => slug)).size, 9);

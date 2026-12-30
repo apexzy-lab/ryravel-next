@@ -62,6 +62,9 @@ export async function POST(request) {
   if (!feelings.has(feeling)) return jsonError("Choose how you want to feel.", 422);
   if (!months.has(travelMonth)) return jsonError("Choose a travel month.", 422);
   if (!/^20\d{2}$/.test(travelYear)) return jsonError("Choose a valid travel year.", 422);
+  const travelMonthIndex = [...months].indexOf(travelMonth);
+  const today = new Date();
+  if (Number(travelYear) < today.getUTCFullYear() || (Number(travelYear) === today.getUTCFullYear() && travelMonthIndex < today.getUTCMonth())) return jsonError("Choose this month or a future travel month.", 422);
   if (contactPreference === "private-call" && !preferredCallTime) return jsonError("Choose the best time for your curator to contact you.", 422);
 
   const db = getD1();

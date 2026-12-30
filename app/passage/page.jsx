@@ -59,7 +59,7 @@ export default function PassagePage() {
             <article className={`${styles.articleCard} ${styles.articleCardFeatured}`}>
               <Link className={styles.articleCardLink} href="/passage/does-your-relationship-need-a-couples-getaway">
                 <div className={`${styles.articleVisual} ${styles.reawakeningStoryPhoto}`} role="img" aria-label="Two people walking together beneath trees in warm evening light" />
-                <div className={styles.articleCardContent}><span className={styles.tag}>The Reawakening · Story</span><h3>Does Your Relationship Need a <em>Couples Getaway?</em></h3><p>A quiet Tuesday, two people who still love each other, and the space they have stopped making together.</p><span className={styles.articleRead}>Read the story →</span></div>
+                <div className={styles.articleCardContent}><span className={styles.tag}>The Reawakening · Story</span><h3>Does Your Relationship Need a <em>Trip for Two?</em></h3><p>A quiet Tuesday, two people who still love each other, and the space they have stopped making together.</p><span className={styles.articleRead}>Read the story →</span></div>
               </Link>
             </article>
           </div>

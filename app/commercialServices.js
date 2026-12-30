@@ -21,7 +21,7 @@ export const commercialServices = {
       ["Can I inquire about a destination not shown here?", "Yes. Tell us where you want to go and we will assess what we can arrange."],
       ["Is every Ryravel journey private?", "Our bespoke journeys are designed around your party. Private transfers, guides, stays and access are selected where they best serve the brief and remain subject to availability."],
       ["What investment should I expect?", "The planning conversation begins from $5,000 per person. The final investment depends on destination, season, journey length, party size, accommodation and access; nothing is booked until you approve the proposal."],
-      ["How quickly will someone respond?", "A Ryravel curator reviews completed requests personally and responds within one business day."],
+      ["How quickly will someone respond?", "We send a confirmation and a follow-up tailored to the conversation you selected. A curator steps in when personal planning is needed."],
     ],
   },
   "luxury-family-travel": {

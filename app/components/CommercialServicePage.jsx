@@ -75,6 +75,6 @@ export default function CommercialServicePage({ service, related = [] }) {
     </section>
 
     {related.length > 0 && <section className="commercial-related paper-section"><span className="kicker">Related travel styles</span><div>{related.map((item) => <Link href={`/${item.slug}`} key={item.slug}><small>{item.kicker}</small><strong>{item.title}</strong><span>Explore →</span></Link>)}</div></section>}
-    <CTA title="Tell us what this journey needs to hold." copy="Begin with your dates, investment direction and one honest answer about what you need from the journey. A curator responds within one business day." requestHref={requestHref} />
+    <CTA title="Tell us what this journey needs to hold." copy="Begin with your dates, investment direction and one honest answer about what you need from the journey. You receive a confirmation and a follow-up for your chosen conversation." requestHref={requestHref} />
   </main>;
 }

@@ -69,7 +69,7 @@ export const passageArticles = [
     section: "The Unleashing",
   },
   {
-    title: "Does Your Relationship Need a Couples Getaway?",
+    title: "Does Your Relationship Need a Trip for Two?",
     path: "/passage/does-your-relationship-need-a-couples-getaway",
     image: "/images/passage-reawakening-story.jpg",
     modified: "2026-11-13",

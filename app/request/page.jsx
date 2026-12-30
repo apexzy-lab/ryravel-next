@@ -192,6 +192,11 @@ export default function RequestPage() {
     if (activeStep === 2) {
       if (!travelMonth) errors.month = "Choose a travel month.";
       if (!travelYear) errors.year = "Choose a travel year.";
+      if (travelMonth && travelYear) {
+        const monthIndex = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].indexOf(travelMonth);
+        const today = new Date();
+        if (monthIndex >= 0 && (Number(travelYear) < today.getFullYear() || (Number(travelYear) === today.getFullYear() && monthIndex < today.getMonth()))) errors.month = "Choose this month or a future travel month.";
+      }
       if (!formValue("duration")) errors.duration = "Choose a journey length.";
       if (!people) errors.people = "Tell us how many people will travel.";
       if (!budget) errors.budget = "Choose an investment range.";
@@ -280,7 +285,7 @@ export default function RequestPage() {
           <span>✓</span>
           <p className="kicker">Inquiry received</p>
           <h1>Thank you.<br /><em>The conversation has begun.</em></h1>
-          <p>Your inquiry has reached Ryravel. Maryangel reads every request and replies personally within one business day.{journeyContext ? <> We have preserved your interest in <strong>{journeyContext.name}</strong>.</> : null}{reference ? <> Your reference is <strong>{reference}</strong>.</> : null}</p>
+          <p>Your inquiry has reached Ryravel. You will receive a confirmation and a follow-up for the conversation you selected.{journeyContext ? <> We have preserved your interest in <strong>{journeyContext.name}</strong>.</> : null}{reference ? <> Your reference is <strong>{reference}</strong>.</> : null}</p>
           <div className="request-thanks-next"><span>What happens now</span><ol><li>Maryangel reviews the feeling and journey details you shared.</li><li>{contactPreference === "private-call" ? "We contact you to arrange the private conversation." : "Maryangel replies with a considered next question."}</li><li>Only then do we shape destinations, pace and an initial investment direction.</li></ol></div>
           <button className="button button-red" type="button" onClick={() => { setSent(false); setReference(""); }}>Return to the form</button>
         </section>
@@ -292,7 +297,7 @@ export default function RequestPage() {
               {["How you feel", "Your journey", "Your details"].map((label, index) => <li className={step === index + 1 ? "active" : step > index + 1 ? "complete" : ""} aria-current={step === index + 1 ? "step" : undefined} key={label}><b>0{index + 1}</b><span>{label}</span></li>)}
             </ol>
           </header>
-          <button className="progressive-founder-mobile" type="button" onClick={() => founderNoteRef.current?.showModal()}><span className="progressive-founder-mobile-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width="1400" height="1750" /></span><span><strong>A Note From The CEO</strong><small>Maryangel Ajuzieogu · Personal reply within one business day</small></span><span aria-hidden="true">↗</span></button>
+          <button className="progressive-founder-mobile" type="button" onClick={() => founderNoteRef.current?.showModal()}><span className="progressive-founder-mobile-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width="1400" height="1750" /></span><span><strong>A Note From The CEO</strong><small>Maryangel Ajuzieogu · A note on how we begin</small></span><span aria-hidden="true">↗</span></button>
 
           <form className="progressive-form" id="journey-request" ref={formRef} onSubmit={submit} onChangeCapture={startForm} noValidate>
             <label className="request-honeypot" aria-hidden="true">Website<input name="website" tabIndex="-1" autoComplete="off" /></label>
@@ -313,7 +318,7 @@ export default function RequestPage() {
                   <div className="progressive-stage-heading"><div><span className="kicker">02 · Your journey</span><h2 id="journey-stage-title">What shape should<br />this journey take?</h2></div><small>Step 2 of 3 · about 1 minute</small></div>
                   <div className="progressive-fields">
                     <label>Travel month <b>*</b><select name="month" value={travelMonth} onChange={(event) => { setTravelMonth(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select month</option>{["January","February","March","April","May","June","July","August","September","October","November","December"].map((month) => <option key={month}>{month}</option>)}</select>{fieldErrors.month ? <small role="alert">{fieldErrors.month}</small> : null}</label>
-                    <label>Year <b>*</b><select name="year" value={travelYear} onChange={(event) => { setTravelYear(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select year</option>{[2026, 2027, 2028, 2029].map((year) => <option key={year}>{year}</option>)}</select>{fieldErrors.year ? <small role="alert">{fieldErrors.year}</small> : null}</label>
+                    <label>Year <b>*</b><select name="year" value={travelYear} onChange={(event) => { setTravelYear(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select year</option>{Array.from({ length: 4 }, (_, index) => new Date().getFullYear() + index).map((year) => <option key={year}>{year}</option>)}</select>{fieldErrors.year ? <small role="alert">{fieldErrors.year}</small> : null}</label>
                     <label>Journey length <b>*</b><select name="duration" defaultValue="" onChange={() => setFieldErrors({})}><option value="" disabled>Select duration</option><option>5 to 6 nights</option><option>7 to 9 nights</option><option>10 to 12 nights</option><option>More than 12 nights</option></select>{fieldErrors.duration ? <small role="alert">{fieldErrors.duration}</small> : null}</label>
                     <label>Traveling as <b>*</b><select name="people" value={people} onChange={(event) => { setPeople(event.target.value); setFieldErrors({}); }}><option value="" disabled>Select</option><option>1 person</option><option>2 people</option><option>3 to 4 people</option><option>5 to 8 people</option><option>9+ people</option></select>{fieldErrors.people ? <small role="alert">{fieldErrors.people}</small> : null}</label>
                   </div>
@@ -323,7 +328,7 @@ export default function RequestPage() {
 
                 <section className="progressive-stage progressive-details-stage" hidden={step !== 3} aria-labelledby="details-stage-title">
                   <div className="progressive-stage-heading"><div><span className="kicker">03 · Your details</span><h2 id="details-stage-title">Where should the<br />conversation begin?</h2></div><small>Final step · about 45 seconds</small></div>
-                  <div className="progressive-contact-choice" aria-label="Conversation preference"><button type="button" className={contactPreference === "written-enquiry" ? "selected" : ""} onClick={() => { startForm(); setContactPreference("written-enquiry"); }}><strong>Written journey request</strong><small>Maryangel replies personally within one business day.</small></button><button type="button" className={contactPreference === "private-call" ? "selected" : ""} onClick={() => { startForm(); setContactPreference("private-call"); }}><strong>Private curator call</strong><small>We contact you to arrange a private conversation.</small></button></div>
+                  <div className="progressive-contact-choice" aria-label="Conversation preference"><button type="button" className={contactPreference === "written-enquiry" ? "selected" : ""} onClick={() => { startForm(); setContactPreference("written-enquiry"); }}><strong>Written journey request</strong><small>We will send a follow-up tailored to your request.</small></button><button type="button" className={contactPreference === "private-call" ? "selected" : ""} onClick={() => { startForm(); setContactPreference("private-call"); }}><strong>Private curator call</strong><small>We contact you to arrange a private conversation.</small></button></div>
                   <div className="progressive-fields progressive-details">
                     <label>Your name <b>*</b><input name="name" placeholder="Full name" autoComplete="name" onChange={() => setFieldErrors({})} />{fieldErrors.name ? <small role="alert">{fieldErrors.name}</small> : null}</label>
                     <label>Email address <b>*</b><input name="email" type="email" placeholder="your@email.com" autoComplete="email" onChange={() => setFieldErrors({})} />{fieldErrors.email ? <small role="alert">{fieldErrors.email}</small> : null}</label>
@@ -354,7 +359,7 @@ export default function RequestPage() {
                 {journeyContext?.slug ? <a href={`/journeys/${journeyContext.slug}`}>Review selected journey ↗</a> : null}
                 <div className="progressive-founder-note">
                   <figure className="progressive-founder-portrait"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu, Ryravel founder and journey curator" width="1400" height="1750" /></figure>
-                  <div className="progressive-founder-intro"><span className="progressive-founder-kicker">A Note From The CEO</span><strong>Maryangel Ajuzieogu</strong><small>CEO &amp; Journey Curator<br />Replies within one business day</small></div>
+                  <div className="progressive-founder-intro"><span className="progressive-founder-kicker">A Note From The CEO</span><strong>Maryangel Ajuzieogu</strong><small>CEO &amp; Journey Curator<br />A note on how we begin</small></div>
                   <p>“I read every request myself. Tell me where you are; I’ll reply with real thoughts, not a brochure.”</p>
                   <button type="button" onClick={() => founderNoteRef.current?.showModal()}>Read her note <span aria-hidden="true">↗</span></button>
                 </div>
@@ -368,7 +373,7 @@ export default function RequestPage() {
               <figure className="progressive-founder-dialog-photo"><img src="/people/maryangel-ajuzieogu.webp" alt="Maryangel Ajuzieogu" width="1400" height="1750" /></figure>
               <div className="progressive-founder-dialog-copy"><span className="kicker">A Note From The CEO</span>
                 <h2 id="founder-note-title">The conversation begins with you.</h2>
-                <div id="founder-note-body"><p>Hi, I’m Maryangel. I founded Ryravel, and I still read every journey request that comes through this page myself.</p><p>When you tell me you’re exhausted and haven’t stopped in two years, I don’t see a form field. I see the beginning of a real conversation.</p><p>The brief is everything. An itinerary can be assembled from preferences. A journey worth taking starts with understanding where you are now and how you hope to feel when you come home.</p><p>Tell me where you are. You may receive an automatic confirmation that your request arrived; the considered reply comes from me within one business day, with real thoughts, not a brochure.</p></div>
+                <div id="founder-note-body"><p>Hi, I’m Maryangel. I founded Ryravel because every worthwhile journey begins by listening to the person taking it.</p><p>When you tell me you’re exhausted and haven’t stopped in two years, I don’t see a form field. I see the beginning of a real conversation.</p><p>The brief is everything. An itinerary can be assembled from preferences. A journey worth taking starts with understanding where you are now and how you hope to feel when you come home.</p><p>Tell us where you are. You will receive a confirmation that your request arrived, followed by a response shaped around the conversation you chose. A curator will step in when personal planning is needed.</p></div>
                 <p className="progressive-founder-signature"><strong>Maryangel Ajuzieogu</strong><span>CEO &amp; Journey Curator, Ryravel</span></p>
               </div>
             </div>

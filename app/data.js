@@ -1,9 +1,9 @@
 export const arcs = [
   {
     id: "exhausted",
-    label: "Exhausted, The Restoration",
-    title: "Exhausted, The Restoration",
-    shortTitle: "Exhausted, The Restoration",
+    label: "Exhausted · The Restoration",
+    title: "Exhausted · The Restoration",
+    shortTitle: "Exhausted · The Restoration",
     subtitle: "From depletion to restoration",
     intro: "Four restorative journeys for the person who has been running on empty and needs more than a holiday. They need permission to stop, recover and return to themselves.",
     story: "The exhausted traveler is not merely tired. They are depleted. Tired can be helped by a week off. Depletion asks for a deliberate pace, an environment with no demands, and a sequence that moves from rest into genuine restoration.",
@@ -81,9 +81,9 @@ export const arcs = [
   },
   {
     id: "disconnected",
-    label: "Disconnected, The Homecoming",
-    title: "Disconnected, The Homecoming",
-    shortTitle: "Disconnected, The Homecoming",
+    label: "Disconnected · The Homecoming",
+    title: "Disconnected · The Homecoming",
+    shortTitle: "Disconnected · The Homecoming",
     subtitle: "Reconnect to the earth, to life arriving and departing, to yourself.",
     intro: "Three private seasonal journeys across the calving plains, designed to interrupt disconnection and make room for a more honest return.",
     story: "The disconnected traveler does not need another screen-free promise. They need space to meet what is real without turning away. The Calving Season brings them close to Ndutu; Calving Maximum Isolation adds two off-grid nights; The Full Calving Arc gives the return nine nights and four settings.",

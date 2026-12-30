@@ -47,7 +47,7 @@ export default function RestorationStory() {
 
         <h2>Wilderness before <em>water</em></h2>
         <p>A colleague mentioned Ryravel. Emmanuel was sceptical. He had already tried different cities and different travel companies. He went anyway, on eight private nights across Kenya and Egypt in October. The journey was built around protected time, first in the wilderness, then beside the Nile.</p>
-        <p>On the third morning in Kenya, a lioness crossed the track without hurry. Emmanuel noticed the pace before he noticed the animal. He realised he had not moved at his own speed in years.</p>
+        <p>On the third morning in Kenya, a lioness crossed the track without hurry. Emmanuel noticed the pace before he noticed the animal. He realized he had not moved at his own speed in years.</p>
         <p>Later, at dusk beside the Nile, his phone died in his pocket. He let it stay dead. That night, according to the case study, he slept until morning without melatonin and did not dream about his inbox. It was one night, not a cure or a clinical outcome. But he remembered it.</p>
 
         <blockquote className={story.pullQuote}>“Maryangel, I have taken one break a year for ten years. This is the first time I came back and the break stayed with me.”<cite>Emmanuel, after Kenya and Egypt</cite></blockquote>

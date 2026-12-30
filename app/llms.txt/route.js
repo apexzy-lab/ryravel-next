@@ -5,7 +5,7 @@ export function GET() {
   const lines = [
     "# Ryravel",
     "",
-    "Ryravel designs private, feeling-led journeys with a current focus on published journeys across Africa. Passage is its public essay collection.",
+    "Ryravel designs private, feeling-led journeys. Passage is its public essay collection.",
     "",
     "## Official pages",
     `- [Ryravel](${absoluteUrl("/")})`,
