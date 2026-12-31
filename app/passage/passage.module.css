@@ -18,6 +18,7 @@
   --line: #d9d0c5;
   --gold: #795835;
   --dark: #f8f5f0;
+  --red-soft: #b43a2e;
 }
 :global([data-theme="light"]) .header { background: #eee8df; }
 .page h1, .page h2, .page h3 { font-family: var(--font-serif); font-weight: 400; }

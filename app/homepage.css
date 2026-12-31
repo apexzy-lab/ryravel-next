@@ -3,7 +3,7 @@ html:has(.new-home) body { background: var(--paper); }
 .new-home {
   --home-ink: #0f0e0c;
   --home-soft: #3a3835;
-  --home-muted: #888078;
+  --home-muted: #62584f;
   --home-paper: #faf8f5;
   --home-warm: #f4f1eb;
   --home-red: #c0392b;
@@ -60,11 +60,11 @@ html:has(.new-home) body { background: var(--paper); }
 .new-home .hero-eye { color: var(--home-gold); display: block; font-size: 10px; font-weight: 400; letter-spacing: .3em; margin-bottom: 1.75rem; text-transform: uppercase; }
 .new-home .hero-h1 { color: #fff; font-family: var(--font-serif); font-size: clamp(54px,7.5vw,90px); font-weight: 400; line-height: 1.03; }
 .new-home .hero-h1 em { color: #ead8b8; font-style: italic; }
-.new-home .hero-sub { color: rgba(255,255,255,.44); font-size: 15px; line-height: 1.85; margin: 1.3rem 0 2.75rem; max-width: 430px; }
+.new-home .hero-sub { color: rgba(255,255,255,.88); font-size: 15px; line-height: 1.85; margin: 1.3rem 0 2.75rem; max-width: 430px; }
 .new-home .hero-btns { align-items: center; display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .new-home .btn-primary { background: var(--home-red); color: #fff; font-size: 10px; font-weight: 500; letter-spacing: .2em; padding: 14px 30px; text-transform: uppercase; transition: background .2s; }
 .new-home .btn-primary:hover { background: var(--home-red-deep); }
-.new-home .btn-quiet { border-bottom: .5px solid rgba(255,255,255,.18); color: rgba(255,255,255,.5); font-size: 10px; font-weight: 400; letter-spacing: .2em; padding-bottom: 1px; text-transform: uppercase; }
+.new-home .btn-quiet { border-bottom: .5px solid rgba(255,255,255,.7); color: rgba(255,255,255,.9); font-size: 10px; font-weight: 400; letter-spacing: .2em; padding-bottom: 1px; text-transform: uppercase; }
 .new-home .btn-quiet:hover { border-color: rgba(255,255,255,.45); color: #fff; }
 .new-home .scroll-cue { bottom: 2.5rem; color: rgba(255,255,255,.25); font-size: 10px; letter-spacing: .2em; position: absolute; right: 3.5rem; text-transform: uppercase; writing-mode: vertical-rl; }
 
