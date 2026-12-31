@@ -33,7 +33,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head><script id="ryravel-clarity-loader" dangerouslySetInnerHTML={{ __html: CLARITY_HEAD_SCRIPT }} /></head>
+      <head>
+        <script id="ryravel-theme-boot" dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=localStorage.getItem('ryravel-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}" }} />
+        <script id="ryravel-clarity-loader" dangerouslySetInnerHTML={{ __html: CLARITY_HEAD_SCRIPT }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <SiteChrome>{children}</SiteChrome>

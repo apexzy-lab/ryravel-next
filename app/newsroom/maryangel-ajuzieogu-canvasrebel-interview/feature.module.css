@@ -1,4 +1,10 @@
 .page { background:#f8f5f0; color:#191714; }
+:global([data-theme="dark"]) .page { background:#191715; color:#f5f0e9; }
+:global([data-theme="dark"]) .rail p,
+:global([data-theme="dark"]) .storyCopy > p { color:#c5b9ac; }
+:global([data-theme="dark"]) .rail { border-color:#484039; }
+:global([data-theme="dark"]) .source { background:#2c2722; }
+:global([data-theme="dark"]) .source p { color:#c5b9ac; }
 .hero { background:#171b16; color:#f8f5ef; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.75fr); min-height:680px; }
 .heroCopy { align-self:center; padding:clamp(75px,9vw,130px) clamp(30px,6vw,100px); }
 .eyebrow { color:#e88472; display:block; font-size:11px; font-weight:700; letter-spacing:.2em; line-height:1.5; text-transform:uppercase; }

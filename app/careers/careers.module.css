@@ -7,6 +7,7 @@
 
 /* Careers follows the established Ryravel editorial service language. */
 .page{--paper:#f8f5f0;--card:#fbf8f3;--ink:#12110f;--muted:#6f6962;--line:#dcd4ca;--accent:#c43d31}
+:global([data-theme="dark"]) .page{--paper:#191715;--card:#24201d;--ink:#f5f0e9;--muted:#c5b9ac;--line:#484039;--accent:#ec7668}
 .page h1,.page h2,.page h3,.page h4{font-family:var(--font-serif)}
 .hero,.closing{background:#12110f;color:#f8f5ef}
 .hero p,.hero .crumb,.closing p{color:#bdb4aa}

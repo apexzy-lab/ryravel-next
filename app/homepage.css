@@ -1,4 +1,4 @@
-html:has(.new-home) body { background: #faf8f5; }
+html:has(.new-home) body { background: var(--paper); }
 
 .new-home {
   --home-ink: #0f0e0c;
@@ -16,6 +16,25 @@ html:has(.new-home) body { background: #faf8f5; }
   font-family: var(--font-sans);
   font-weight: 300;
 }
+[data-theme="dark"] .new-home {
+  --home-ink: #f5f0e9;
+  --home-soft: #d2c8bd;
+  --home-muted: #b6aa9d;
+  --home-paper: #191715;
+  --home-warm: #24201d;
+  --home-red: #df5144;
+  --home-red-deep: #bd4035;
+  --home-border: #50463f;
+  --home-border-light: #38322d;
+}
+[data-theme="dark"] .new-home .ticker { background: #0d0c0a; }
+[data-theme="dark"] .new-home .manifesto { background: #26211d; }
+[data-theme="dark"] .new-home .global-cta { background: #26211d; }
+[data-theme="dark"] .new-home .principles,
+[data-theme="dark"] .new-home .jcard,
+[data-theme="dark"] .new-home .quiz-panel { background: #24201d; }
+[data-theme="dark"] .new-home .quiz-opt.sel { background: #3c2925; }
+[data-theme="dark"] .new-home .nav.scrolled .nav-cta:hover { background: #df5144; color: #fff; }
 .new-home em { color: inherit; }
 .new-home .nav { align-items: center; border-bottom: .5px solid transparent; display: flex; justify-content: space-between; left: 0; padding: 1.4rem 3.5rem; position: fixed; right: 0; top: 0; transition: background .35s,border-color .35s; z-index: 200; }
 .new-home .nav.scrolled { backdrop-filter: blur(8px); background: rgba(250,248,245,.96); border-bottom-color: var(--home-border); }

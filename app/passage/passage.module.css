@@ -11,6 +11,15 @@
   font-weight: 300;
   min-height: 100vh;
 }
+:global([data-theme="light"]) .page {
+  --cream: #171512;
+  --dim: #62594f;
+  --muted: #74695d;
+  --line: #d9d0c5;
+  --gold: #795835;
+  --dark: #f8f5f0;
+}
+:global([data-theme="light"]) .header { background: #eee8df; }
 .page h1, .page h2, .page h3 { font-family: var(--font-serif); font-weight: 400; }
 .page em { color: var(--red-soft); font-style: italic; }
 .page a { color: inherit; text-decoration: none; }

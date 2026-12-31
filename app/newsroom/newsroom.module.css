@@ -1,4 +1,12 @@
 .page { background:#f8f5f0; color:#171511; }
+:global([data-theme="dark"]) .page { background:#191715; color:#f5f0e9; }
+:global([data-theme="dark"]) .updateBody p,
+:global([data-theme="dark"]) .date time,
+:global([data-theme="dark"]) .sectionHeading > span { color:#c5b9ac; }
+:global([data-theme="dark"]) .sectionHeading,
+:global([data-theme="dark"]) .update { border-color:#484039; }
+:global([data-theme="dark"]) .media { background:#2c2722; }
+:global([data-theme="dark"]) .media p { color:#c5b9ac; }
 .hero { background:radial-gradient(circle at 75% 28%,#30312b,#171713 48%,#10100e); color:#f8f5ef; padding:clamp(95px,10vw,150px) max(5vw,30px) clamp(80px,8vw,125px); }
 .heroInner,.content { margin:auto; max-width:1320px; }
 .eyebrow { color:#e8574a; display:block; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }

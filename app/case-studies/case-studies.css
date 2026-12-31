@@ -9,6 +9,17 @@
   background: var(--cs-paper);
   color: var(--cs-ink);
 }
+[data-theme="dark"] .case-studies-index,
+[data-theme="dark"] .case-study-story {
+  --cs-ink: #f5f0e9;
+  --cs-muted: #c5b9ac;
+  --cs-paper: #191715;
+  --cs-paper-2: #24201d;
+  --cs-line: #484039;
+}
+[data-theme="dark"] .cs-featured-lead,
+[data-theme="dark"] .cs-story-body p { color:#c5b9ac; }
+[data-theme="dark"] .cs-button { color:#171512; }
 .case-studies-index em, .case-study-story em { color: var(--cs-red); font-family: var(--font-serif); font-weight: 400; }
 .cs-kicker { color: var(--cs-red); display: block; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .cs-index-hero { background: var(--cs-night); color: #fff; display: grid; grid-template-columns: minmax(0,1.5fr) minmax(300px,.7fr); min-height: min(760px,calc(90svh - 76px)); }

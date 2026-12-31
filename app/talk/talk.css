@@ -1,4 +1,5 @@
 .talk-page{--talk-ink:#171411;--talk-muted:#6f6358;--talk-paper:#f3eee7;--talk-white:#fffdfa;--talk-line:#d9cfc2;--talk-red:#ee4540;max-width:1400px;margin:0 auto 90px;background:var(--talk-paper);color:var(--talk-ink);font-family:var(--font-sans);min-height:680px}
+[data-theme="dark"] .talk-page{--talk-ink:#f5f0e9;--talk-muted:#c5b9ac;--talk-paper:#191715;--talk-white:#24201d;--talk-line:#484039;--talk-red:#ec7668}
 .talk-page *{box-sizing:border-box}
 .talk-page button,.talk-page input,.talk-page select,.talk-page textarea{font:inherit}
 .talk-page button{cursor:pointer}

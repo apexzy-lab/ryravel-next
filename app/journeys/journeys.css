@@ -1,4 +1,9 @@
 .journeys-new { --j-cream:#f5f2ee; --j-dim:rgba(245,242,238,.56); --j-line:rgba(245,242,238,.13); --j-red:#e8574a; background:#0a0908; color:var(--j-cream); font-family:var(--font-sans); }
+[data-theme="light"] .journeys-new { --j-cream:#171512; --j-dim:#5d554c; --j-line:#d9d0c5; --j-red:#bd3c30; background:#f8f5f0; }
+[data-theme="light"] .journeys-new .jnew-filter { background:#eee8df; }
+[data-theme="light"] .journeys-new .jnew-tabs button,
+[data-theme="light"] .journeys-new .jnew-selects label { color:#5d554c; }
+[data-theme="light"] .journeys-new .jnew-selects select { background:#fbf8f3; color:#171512; }
 .jnew-hero { border-bottom:1px solid var(--j-line); padding:clamp(110px,12vw,185px) max(3.5rem,5vw) 80px; }
 .jnew-hero > div { margin:auto; max-width:1400px; }
 .jnew-eyebrow,.jnew-section-heading > span { color:#b8956a; display:block; font-size:10px; letter-spacing:.25em; margin-bottom:25px; text-transform:uppercase; }

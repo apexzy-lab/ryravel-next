@@ -1,4 +1,25 @@
 .page { --ink: #0f0e0c; --cream: #faf8f5; --moss: #3d4938; --sage: #87937d; --line: rgba(18,19,15,.14); background: var(--cream); color: var(--ink); font-family: var(--font-sans); font-weight: 300; }
+:global([data-theme="dark"]) .page { --ink:#f5f0e9; --cream:#191715; --line:#484039; }
+:global([data-theme="dark"]) .openingCopy p,
+:global([data-theme="dark"]) .openingAside span,
+:global([data-theme="dark"]) .before p,
+:global([data-theme="dark"]) .return > p,
+:global([data-theme="dark"]) .rule p,
+:global([data-theme="dark"]) .season p,
+:global([data-theme="dark"]) .price p,
+:global([data-theme="dark"]) .fit p,
+:global([data-theme="dark"]) .faqs details p,
+:global([data-theme="dark"]) .nextSteps li p { color:#c5b9ac; }
+:global([data-theme="dark"]) .openingCopy p + p,
+:global([data-theme="dark"]) .openingAside p { color:#d7ba97; }
+:global([data-theme="dark"]) .before,
+:global([data-theme="dark"]) .return,
+:global([data-theme="dark"]) .investment,
+:global([data-theme="dark"]) .related { background:#24201d; }
+:global([data-theme="dark"]) .fit,
+:global([data-theme="dark"]) .faqs,
+:global([data-theme="dark"]) .nextSteps,
+:global([data-theme="dark"]) .proof { background:#191715; }
 .kimya { --moss: #314956; --sage: #7e9aa8; }
 .kupona { --moss: #664936; --sage: #a47b62; }
 .runyararo { --moss: #4b5133; --sage: #92986a; }
