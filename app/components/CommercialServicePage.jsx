@@ -44,7 +44,6 @@ export default function CommercialServicePage({ service, related = [] }) {
 
     <section className="commercial-hero">
       <div>
-        <nav aria-label="Breadcrumb"><Link href="/">Ryravel</Link><span>·</span><Link href="/travel-styles">Travel styles</Link></nav>
         <span className="kicker">{service.kicker}</span>
         <h1>{service.headline}</h1>
         <p>{service.intro}</p>

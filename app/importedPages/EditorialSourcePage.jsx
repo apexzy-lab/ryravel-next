@@ -12,7 +12,8 @@ function faqFromMarkup(markup) {
 }
 
 export default function EditorialSourcePage({ source, path, service }) {
-  const parts = source.markup.split("__RYRAVEL_FEELING_QUIZ__");
+  const markup = source.markup.replace(/<div class="crumb">[\s\S]*?<\/div>/g, "");
+  const parts = markup.split("__RYRAVEL_FEELING_QUIZ__");
   const structuredData = [];
   if (path === "/about") structuredData.push({ "@context": "https://schema.org", "@type": "AboutPage", "@id": `${absoluteUrl(path)}#about`, url: absoluteUrl(path), name: "Our approach", about: { "@id": "https://ryravel.com/#organization" }, mainEntity: { "@type": "Person", name: "Maryangel Ajuzieogu", url: absoluteUrl("/about#curators"), worksFor: { "@id": "https://ryravel.com/#organization" } } });
   if (service) {

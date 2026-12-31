@@ -26,7 +26,6 @@ export default function EditorialServicePage({ content, service }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <section className={styles.hero}><div className={styles.wrap}>
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Ryravel</Link><span>/</span><Link href="/travel-styles">Travel styles</Link><span>/</span>{service.title}</nav>
       <span className={styles.eyebrow}>{content.eyebrow}</span><h1>{content.heading[0]} <em>{content.heading[1]}</em></h1>
       <p className={styles.heroCopy}>{content.intro}</p><Link className={styles.primaryButton} href={requestHref}>{content.heroCta} <span aria-hidden="true">↗</span></Link>
     </div></section>
