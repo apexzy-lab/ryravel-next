@@ -39,6 +39,7 @@ export default function SiteChrome({ children }) {
   const isCuratorPage = /^\/(curator-desk|partners)(?:\/|$)/.test(pathname || "");
   const isPartnerPortal = /^\/partners\/portal(?:\/|$)/.test(pathname || "");
   const [light, setLight] = useState(false);
+  const [copyrightYear, setCopyrightYear] = useState(2027);
   const [menuOpen, setMenuOpen] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(undefined);
   const [analyticsConsent, setAnalyticsConsent] = useState(undefined);
@@ -51,6 +52,12 @@ export default function SiteChrome({ children }) {
   const menuButton = useRef(null);
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    const updateYear = () => setCopyrightYear(Math.max(2027, new Date().getFullYear()));
+    updateYear();
+    const interval = window.setInterval(updateYear, 60 * 60 * 1000);
+    return () => window.clearInterval(interval);
+  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const closeOnEscape = (event) => {
@@ -192,7 +199,7 @@ export default function SiteChrome({ children }) {
           <div><b>Company</b><Link href="/about">Our approach</Link><Link href="/about#curators">The founder</Link><Link href="/the-return">The Return</Link><Link href="/passage">Passage, our publication</Link><Link href="/newsroom">Newsroom</Link><Link href="/case-studies">Case studies</Link><Link href="/sustainability">Sustainability</Link><Link href="/careers">Careers</Link></div>
           <div><b>Begin</b><Link href="/request">Start the conversation</Link><Link href="/request?conversation=private-call">Request a private call</Link><a href="mailto:retreats@ryravel.com">Contact the team</a><a href="tel:+17605140361">+1 760 514 0361</a><b className="footer-subheading">Booking & care</b><Link href="/policies">Policy overview</Link><Link href="/terms">Booking terms</Link><Link href="/cancellations">Cancellations & refunds</Link><Link href="/travel-information">Before you travel</Link></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 Ryravel. All rights reserved.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/cookies">Cookies</Link> · <button type="button" onClick={() => window.dispatchEvent(new Event("ryravel:cookie-settings"))}>Cookie settings</button></span></div>
+        <div className="footer-bottom"><span>© 2021 to {copyrightYear} Ryravel. All Rights Reserved.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/cookies">Cookies</Link> · <button type="button" onClick={() => window.dispatchEvent(new Event("ryravel:cookie-settings"))}>Cookie settings</button></span></div>
       </footer>
       {!isCuratorPage && (marketingConsent === null || cookieSettingsOpen) &&
         <section className="cookie-choice" aria-label="Privacy choices">

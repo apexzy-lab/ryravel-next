@@ -29,6 +29,9 @@ check("crawl routes and organization schema", () => {
 check("current shared footer", () => {
   const file = "app/components/SiteChrome.jsx";
   for (const value of ["RYRAVEL", "THE RETURN.", "instagram.com/byryravel/", "mailto:retreats@ryravel.com", "Our approach", "The founder", "footer-social-links"]) includes(file, value);
+  includes(file, "© 2021 to {copyrightYear} Ryravel. All Rights Reserved.");
+  includes(file, "new Date().getFullYear()");
+  excludes(file, "© 2026 Ryravel. All rights reserved.");
   for (const value of ["journeybyry", "hello@ryravel.com", "suspended", "We travel not to escape life"]) excludes(file, value);
 });
 check("removed notice routes redirect to newsroom", () => {
